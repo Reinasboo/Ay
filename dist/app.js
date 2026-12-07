@@ -1,12 +1,41 @@
 const photographs = [
   {id:1,title:'Wedding portrait',category:'weddings',label:'Weddings',description:'A bride in a detailed wedding dress, photographed in soft light.'},
-  {id:2,title:'Portrait in green',category:'portraits',label:'Portraits',description:'A close portrait in traditional green clothing.'},
+  {id:16,title:'Together in red and gold',category:'weddings',label:'Weddings',description:'A couple in formal red and tan outfits pose together beside a wood-paneled wall.'},
+  {id:17,title:'A quiet wedding portrait',category:'weddings',label:'Weddings',description:'A couple in formal red and tan outfits share a close moment.'},
+  {id:18,title:'The groom at the staircase',category:'weddings',label:'Weddings',description:'A man in a tan formal outfit stands beside a wooden staircase.'},
+  {id:21,title:'The groom in warm light',category:'weddings',label:'Weddings',description:'A man in a tan formal outfit pauses on a wooden staircase.'},
+  {id:22,title:'A moment between portraits',category:'weddings',label:'Weddings',description:'A couple in red and tan formal outfits pose together beside a wooden wall.'},
+  {id:25,title:'The bride with flowers',category:'weddings',label:'Weddings',description:'A bride in a white beaded dress holds a bouquet in a softly lit room.'},
+  {id:26,title:'A bridal portrait in white',category:'weddings',label:'Weddings',description:'A bride in a white dress poses beside a light-colored chair.'},
+  {id:28,title:'The bride by the window',category:'weddings',label:'Weddings',description:'A bride in a white dress holds a bouquet in a bright, leafy doorway.'},
+  {id:29,title:'A bridal portrait in daylight',category:'weddings',label:'Weddings',description:'A bride in a white dress stands beside tall glass doors.'},
+  {id:30,title:'A shared promise',category:'weddings',label:'Weddings',description:'A couple in white wedding clothes hold hands in a sunlit doorway.'},
+  {id:31,title:'Together before the ceremony',category:'weddings',label:'Weddings',description:'A couple in white formal outfits sit together in a softly lit room.'},
+  {id:36,title:'A portrait of the couple',category:'weddings',label:'Weddings',description:'A couple in coordinating burgundy traditional outfits stand together against a dark green background.'},
+  {id:37,title:'A wedding in burgundy',category:'weddings',label:'Weddings',description:'A couple in coordinating burgundy traditional outfits pose side by side.'},
+  {id:2,title:'Portrait in green',category:'portraits',label:'Portraits',description:'A close portrait of a woman in a detailed green outfit and matching headwrap.'},
+  {id:9,title:'Blue at the doorway',category:'portraits',label:'Portraits',description:'A full-length portrait of a woman in a blue embroidered outfit and matching headwrap beside a wooden doorway.'},
+  {id:10,title:'Blue embroidered portrait',category:'portraits',label:'Portraits',description:'A portrait of a woman in a blue embroidered dress and matching headwrap.'},
+  {id:11,title:'A closer portrait in blue',category:'portraits',label:'Portraits',description:'A close portrait of a woman wearing a blue embroidered outfit and matching headwrap.'},
+  {id:12,title:'At the doorway',category:'portraits',label:'Portraits',description:'A full-length portrait of a woman in blue traditional dress standing by a doorway.'},
+  {id:13,title:'A quiet pose in blue',category:'portraits',label:'Portraits',description:'A woman in a blue traditional outfit and matching headwrap poses beside a doorway.'},
+  {id:15,title:'A portrait in bronze',category:'portraits',label:'Portraits',description:'A woman poses in a dark brown outfit with gold embroidery.'},
+  {id:19,title:'Studio portrait in blue',category:'portraits',label:'Portraits',description:'A woman in a blue embroidered dress poses in a softly lit room.'},
+  {id:23,title:'Green and gold',category:'portraits',label:'Portraits',description:'A close portrait of a woman wearing a green outfit and layered matching headwrap.'},
+  {id:24,title:'A seated portrait in green',category:'portraits',label:'Portraits',description:'A woman in a green embroidered outfit sits for a studio portrait.'},
+  {id:27,title:'A portrait in the green room',category:'portraits',label:'Portraits',description:'A woman in a green traditional outfit sits against a textured studio backdrop.'},
   {id:3,title:'A moment together',category:'love',label:'Love stories',description:'A couple sharing a quiet moment by the window.'},
+  {id:20,title:'Close in warm light',category:'love',label:'Love stories',description:'A couple in formal outfits lean close during a portrait session against a warm backdrop.'},
   {id:4,title:'Family tradition',category:'celebrations',label:'Celebrations',description:'A family sharing a moment in traditional clothing.'},
   {id:5,title:'Family portrait',category:'family',label:'Family moments',description:'A family portrait in coordinated traditional clothing.'},
+  {id:8,title:'Maternity portrait',category:'family',label:'Family moments',description:'A quiet maternity portrait in a bright studio.'},
+  {id:14,title:'Family in blue',category:'family',label:'Family moments',description:'A family sits together for a portrait in coordinated blue outfits.'},
   {id:6,title:'Studio portrait',category:'lifestyle',label:'Studio & lifestyle',description:'A relaxed studio portrait in warm, natural tones.'},
   {id:7,title:'Beauty in focus',category:'editorial',label:'Editorial & fashion',description:'A beauty portrait styled for a skincare editorial.'},
-  {id:8,title:'Maternity portrait',category:'family',label:'Family moments',description:'A quiet maternity portrait in a bright studio.'}
+  {id:32,title:'The look in burgundy',category:'editorial',label:'Editorial & fashion',description:'A woman in a burgundy outfit and matching headwrap poses against a dark green backdrop.'},
+  {id:33,title:'A portrait in burgundy',category:'editorial',label:'Editorial & fashion',description:'A full-length portrait of a woman in burgundy traditional clothing.'},
+  {id:34,title:'Behind the fan',category:'editorial',label:'Editorial & fashion',description:'A woman in burgundy holds an ornate fan in front of her face.'},
+  {id:35,title:'An elegant gesture',category:'editorial',label:'Editorial & fashion',description:'A woman in burgundy poses with an ornate fan against a dark green backdrop.'}
 ];
 const $=s=>document.querySelector(s);
 const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,15 +73,24 @@ function renderGallery(filter='all'){
   visiblePhotos=photographs.filter(p=>filter==='all'||p.category===filter);
   $('#gallery').replaceChildren(...visiblePhotos.map((p,i)=>{
     const button=document.createElement('button');button.className='photo-card reveal';button.setAttribute('aria-label',`View ${p.title}`);
-    button.innerHTML=`<span class="photo-number">${String(p.id).padStart(2,'0')} / 08</span><div class="image-wrap"><img src="assets/photo-${p.id}.jpg" alt="${p.description}" loading="lazy" decoding="async"><div class="view-photo"><span>VIEW PHOTO ↗</span></div></div><div class="photo-meta"><span class="photo-name">${p.title}</span><span class="photo-category">${p.label} <span aria-hidden="true">↗</span></span></div>`;
+    button.innerHTML=`<span class="photo-number">${String(i+1).padStart(2,'0')} / ${String(visiblePhotos.length).padStart(2,'0')}</span><div class="image-wrap"><img src="assets/photo-${p.id}.jpg" alt="${p.description}" loading="lazy" decoding="async"><div class="view-photo"><span>VIEW PHOTO ↗</span></div></div><div class="photo-meta"><span class="photo-name">${p.title}</span><span class="photo-category">${p.label} <span aria-hidden="true">↗</span></span></div>`;
     button.querySelector('img').style.viewTransitionName=`frame-${p.id}`;
     button.addEventListener('click',()=>openPhoto(visiblePhotos,i,button));observer.observe(button);return button;
   }));
   $('#collection-count').textContent=`${String(visiblePhotos.length).padStart(2,'0')} PHOTOS / ${filter==='all'?'ALL':filter.toUpperCase()}`;
 }
+function updateFilterCounts(){
+ document.querySelectorAll('[data-filter]').forEach(button=>{
+  const count=button.dataset.filter==='all'?photographs.length:photographs.filter(photo=>photo.category===button.dataset.filter).length;
+  let badge=button.querySelector('sup');
+  if(!badge){badge=document.createElement('sup');button.append(' ',badge)}
+  badge.textContent=String(count).padStart(2,'0');
+ });
+}
 const requestedFilter=query.get('category');
 const initialFilter=[...document.querySelectorAll('[data-filter]')].some(button=>button.dataset.filter===requestedFilter)?requestedFilter:'all';
 document.querySelectorAll('[data-filter]').forEach(button=>{const active=button.dataset.filter===initialFilter;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});
+updateFilterCounts();
 renderGallery(initialFilter);
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
  document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});renderGallery(button.dataset.filter);
@@ -78,7 +116,7 @@ document.querySelectorAll('.contact-trigger').forEach(b=>b.onclick=()=>{
  const option=[...typeField.options].find(item=>serviceHint&&item.value.toLowerCase().includes(serviceHint));
  typeField.value=option?.value||'';
  form.elements.namedItem('enquiry_context').value=context||'General booking or photography enquiry';
- form.elements.namedItem('_subject').value=`New ${context||'booking or enquiry'} — Evayoung Photography`;
+ form.elements.namedItem('subject').value=`New ${context||'booking or enquiry'} — Evayoung Photography`;
  $('#inquiry-context').textContent=context||'BOOKING / GENERAL ENQUIRY';$('#inquiry-context').hidden=false;
  $('#contact').showModal();
 });
@@ -87,8 +125,8 @@ document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener
  transitionDOM(()=>$('#gallery').classList.toggle('is-index',isIndex));
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
 }));
-$('.mobile-menu').onclick=()=>{$('#site-menu').showModal();$('.mobile-menu').setAttribute('aria-expanded','true')};
-$('#site-menu').addEventListener('close',()=>$('.mobile-menu').setAttribute('aria-expanded','false'));
+$('.mobile-menu').onclick=()=>{$('#site-menu').showModal();$('.mobile-menu').setAttribute('aria-expanded','true');$('.mobile-menu').setAttribute('aria-label','Close menu')};
+$('#site-menu').addEventListener('close',()=>{$('.mobile-menu').setAttribute('aria-expanded','false');$('.mobile-menu').setAttribute('aria-label','Open menu')});
 document.querySelectorAll('.menu-links a').forEach(link=>link.addEventListener('click',()=>$('#site-menu').close()));
 $('#lightbox').addEventListener('close',()=>lastPhotoTrigger?.focus({preventScroll:true}));
 let introTimeline=null,introRunning=false;
@@ -99,7 +137,7 @@ window.addEventListener('resize',()=>stageRadius=Math.min(innerWidth*.37,450));
 const intro=$('#intro'),stage=$('#photo-stage');
 const frames=Array.from({length:14},(_,i)=>{const img=new Image();img.src=`assets/intro-photo-${i+1}.jpg`;img.className='intro-photo';img.alt='';img.style.opacity='0';stage.append(img);return img});
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-function finishIntro(){introTimeline?.pause();introRunning=false;gsap.set('.title-first,.title-second',{y:0,opacity:1});frames.forEach(img=>img.style.willChange='auto');$('main').inert=false;$('.header').inert=false;intro.classList.add('finished');intro.inert=true;document.body.classList.remove('opening');if(intro.contains(document.activeElement))$('#replay').focus({preventScroll:true});window.dispatchEvent(new Event('portfolio:intro-end'))}
+function finishIntro(){introTimeline?.pause();introRunning=false;gsap.set('.title-first,.title-second',{y:0,opacity:1});frames.forEach(img=>img.style.willChange='auto');$('main').inert=false;$('.header').inert=false;intro.classList.add('finished');intro.inert=true;document.body.classList.remove('opening');if(intro.contains(document.activeElement))$('.explore').focus({preventScroll:true});window.dispatchEvent(new Event('portfolio:intro-end'))}
 function renderIntro(){
  const t=playhead.time;
  const assemble=ease(Math.max(0,Math.min(1,(t-.7)/2.3)));
@@ -136,8 +174,8 @@ function startIntro(){
  window.__ready=true;
 }
 $('#pause-intro').onclick=()=>{if(!introTimeline)return;const paused=!introTimeline.paused();introTimeline.paused(paused);$('#pause-intro').textContent=paused?'RESUME':'PAUSE';$('#pause-intro').setAttribute('aria-pressed',String(paused))};
-motionQuery.addEventListener('change',e=>{reduced=e.matches||query.get('reduce')==='1';document.documentElement.classList.toggle('reduce-motion',reduced);if(reduced)finishIntro()});
-$('#skip-intro').onclick=finishIntro;$('#replay').onclick=()=>{window.scrollTo({top:0,behavior:'instant'});startIntro()};
+motionQuery.addEventListener('change',e=>{reduced=e.matches||query.get('reduce')==='1';document.documentElement.classList.toggle('reduce-motion',reduced);if(reduced){finishIntro();resetHeroParallax()}});
+$('#skip-intro').onclick=finishIntro;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&introRunning)finishIntro();if(introRunning&&e.key==='Tab'){e.preventDefault();const controls=[$('#pause-intro'),$('#skip-intro')],i=controls.indexOf(document.activeElement);controls[(i+(e.shiftKey?-1:1)+2)%2].focus()}});
 $('.skip-link').addEventListener('click',finishIntro);
 // User-controlled chapters: one focal phrase, one photograph, no timed rotation.
@@ -227,4 +265,21 @@ rail.addEventListener('scroll',()=>{
 },{passive:true});
 updateStoryControls();
 if(reduced||location.hash){finishIntro();window.__ready=true}else Promise.race([Promise.all(frames.slice(0,8).map(img=>img.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,1600))]).then(startIntro);
-if(matchMedia('(pointer:fine)').matches){$('.hero-composition').addEventListener('pointermove',e=>{if(reduced)return;const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;document.querySelectorAll('.float-photo').forEach((p,i)=>{p.style.translate=`${x*(i%2?14:-18)}px ${y*(i%2?12:-16)}px`})});$('.hero-composition').addEventListener('pointerleave',()=>document.querySelectorAll('.float-photo').forEach(p=>p.style.translate='0 0'))}
+let resetHeroParallax=()=>{};
+if(matchMedia('(pointer:fine)').matches){
+ const photos=[...document.querySelectorAll('.float-photo')];
+ const moveX=photos.map(photo=>gsap.quickTo(photo,'x',{duration:.55,ease:'power3.out'}));
+ const moveY=photos.map(photo=>gsap.quickTo(photo,'y',{duration:.55,ease:'power3.out'}));
+ const reset=(immediate=false)=>photos.forEach((photo,i)=>{
+  if(immediate){gsap.killTweensOf(photo);gsap.set(photo,{x:0,y:0})}
+  else{moveX[i](0);moveY[i](0)}
+ });
+ resetHeroParallax=()=>reset(true);
+ const composition=$('.hero-composition');
+ composition.addEventListener('pointermove',e=>{
+  if(reduced)return;
+  const rect=composition.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5;
+  photos.forEach((photo,i)=>{moveX[i](x*(i%2?14:-18));moveY[i](y*(i%2?12:-16))});
+ });
+ composition.addEventListener('pointerleave',()=>reset());
+}

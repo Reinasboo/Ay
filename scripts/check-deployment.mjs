@@ -7,6 +7,18 @@ import { spawnSync } from 'node:child_process';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = path.join(root, 'dist');
 const config = JSON.parse(readFileSync(path.join(root, 'vercel.json'), 'utf8'));
+const envExample = readFileSync(path.join(root, '.env.example'), 'utf8');
+for (const name of [
+  'SUPABASE_URL',
+  'SUPABASE_ANON_KEY',
+  'SUPABASE_SERVICE_ROLE_KEY',
+  'OWNER_USER_ID',
+  'WORKSPACE_SESSION_SECRET',
+  'APP_ORIGIN',
+  'WEB3FORMS_ACCESS_KEY',
+]) {
+  assert.match(envExample, new RegExp(`^${name}=`, 'm'), `.env.example is missing ${name}.`);
+}
 assert.equal(config.outputDirectory, 'dist', 'Vercel must serve dist.');
 assert.equal(config.framework, null, 'This project uses the Other framework preset.');
 for (const filename of ['README.md', 'docs/README.md', 'docs/deployment.md', 'docs/private-workspace.md']) {
@@ -31,17 +43,48 @@ assert(config.rewrites?.some(rule => rule.source === '/collection/:token'), 'Mis
 assert(existsSync(path.join(root, 'api')), 'Missing server-side workspace API.');
 assert(existsSync(path.join(root, 'supabase', 'migrations', '20261120000000_private_client_workspace.sql')), 'Missing workspace database migration.');
 const homeHtml = readFileSync(path.join(dist, 'index.html'), 'utf8');
-assert.match(homeHtml, /class="booking-form" action="https:\/\/formsubmit\.co\/[^"]+"/, 'Homepage booking form must submit to FormSubmit.');
+assert.doesNotMatch(homeHtml, /class="motion-credits"|Motion credits/i, 'The public homepage must not display motion credits.');
+const socialImagePath = path.join(dist, 'assets', 'evayoung-social.jpg');
+assert(existsSync(socialImagePath), 'Missing branded social preview image.');
+for (const [filename, route] of [['index.html', '/'], ['services.html', '/services'], ['portfolio.html', '/portfolio']]) {
+  const html = readFileSync(path.join(dist, filename), 'utf8');
+  const image = html.match(/<meta property="og:image" content="([^"]+)">/)?.[1];
+  const twitterImage = html.match(/<meta name="twitter:image" content="([^"]+)">/)?.[1];
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)?.[1];
+  const openGraphUrl = html.match(/<meta property="og:url" content="([^"]+)">/)?.[1];
+  assert(image, `Missing Open Graph image metadata in ${filename}.`);
+  assert(canonical, `Missing canonical URL in ${filename}.`);
+  assert.equal(openGraphUrl, canonical, `Open Graph URL must match the canonical URL in ${filename}.`);
+  assert.equal(twitterImage, image, `Twitter image metadata must match Open Graph in ${filename}.`);
+  assert.equal(new URL(image).pathname, '/assets/evayoung-social.jpg', `Unexpected social image in ${filename}.`);
+  assert.equal(new URL(image).origin, new URL(canonical).origin, `Social image and page origins must match in ${filename}.`);
+  assert.equal(new URL(canonical).pathname, route, `Unexpected canonical route in ${filename}.`);
+  assert.match(html, /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/, `Missing Evayoung favicon in ${filename}.`);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/, `Missing large-image Twitter card metadata in ${filename}.`);
+  assert.match(html, /<meta property="og:description" content="[^"]+">/, `Missing Open Graph description in ${filename}.`);
+}
+assert.match(homeHtml, /class="booking-form" action="https:\/\/api\.web3forms\.com\/submit"/, 'Homepage booking form must submit to Web3Forms.');
+assert(homeHtml.includes('web3forms-config.js'), 'Homepage must load the Web3Forms access-key configuration.');
 assert.match(homeHtml, /name="name"/, 'Booking form must collect a name.');
 assert.match(homeHtml, /name="email"/, 'Booking form must collect a reply email.');
 assert.match(homeHtml, /name="service_type"/, 'Booking form must collect a service type.');
 assert.match(homeHtml, /name="message"/, 'Booking form must collect an enquiry message.');
 for (const page of ['services.html', 'portfolio.html']) {
   assert(existsSync(path.join(dist, page)), `Missing ${page}.`);
-  assert(readFileSync(path.join(dist, page), 'utf8').includes('form-submit.js'), `${page} must load the form submission handler.`);
+  const html = readFileSync(path.join(dist, page), 'utf8');
+  assert(html.includes('form-submit.js'), `${page} must load the form submission handler.`);
+  assert(html.includes('web3forms-config.js'), `${page} must load the Web3Forms access-key configuration.`);
+  if (page === 'portfolio.html') {
+    assert.match(html, /id="category-count">07 CATEGORIES \/ 37 PHOTOS<\/span>/, 'Portfolio category summary must match the curated photo count.');
+  }
 }
 const pagesScript = readFileSync(path.join(dist, 'pages.js'), 'utf8');
-assert.match(pagesScript, /class="booking-form" action="https:\/\/formsubmit\.co\/[^"]+"/, 'Services and categories contact form must submit to FormSubmit.');
+assert.doesNotMatch(`${homeHtml}\n${pagesScript}`, /class="form-privacy"|web3forms\.com\/privacy/i, 'The public enquiry forms must not show a Web3Forms privacy disclaimer.');
+assert.match(pagesScript, /class="booking-form" action="https:\/\/api\.web3forms\.com\/submit"/, 'Services and categories contact form must submit to Web3Forms.');
+const web3FormsConfig = readFileSync(path.join(dist, 'web3forms-config.js'), 'utf8').trim();
+const expectedAccessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim() || 'YOUR_WEB3FORMS_ACCESS_KEY';
+assert.equal(web3FormsConfig, `window.WEB3FORMS_ACCESS_KEY = ${JSON.stringify(expectedAccessKey)};`, 'Web3Forms access-key configuration does not match the build environment.');
+assert.doesNotMatch(`${homeHtml}\n${pagesScript}`, /formsubmit\.co|FormSubmit|_subject|_template|_honey/, 'Old FormSubmit fields and endpoints must be removed.');
 
 function files(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
@@ -92,7 +135,7 @@ for (const filename of apiFiles) {
 const photoCatalog = JSON.parse(readFileSync(path.join(root, 'scripts/photo-catalog.json'), 'utf8'));
 const sources = photoCatalog.assignments.map(photo => photo.source);
 assert.equal(new Set(sources).size, sources.length, 'A source photograph is assigned more than once.');
-for (const [role, count] of Object.entries({ intro: 14, hero: 5, gallery: 8, story: 3, 'story-thumb': 3, about: 3, category: 7 })) {
+for (const [role, count] of Object.entries({ intro: 14, hero: 5, gallery: 37, story: 3, 'story-thumb': 3, about: 3, category: 7 })) {
   assert.equal(photoCatalog.assignments.filter(photo => photo.role === role).length, count, `Expected ${count} curated ${role} photos.`);
 }
 for (const photo of photoCatalog.assignments) {
@@ -100,8 +143,11 @@ for (const photo of photoCatalog.assignments) {
 }
 
 // The gallery and cinematic intro reference these files dynamically.
-for (let photo = 1; photo <= 8; photo++) {
-  assert(existsSync(path.join(dist, `assets/photo-${photo}.jpg`)), `Missing photograph ${photo}.`);
+const galleryAssets = new Set(photoCatalog.assignments
+  .filter(photo => photo.role === 'gallery')
+  .map(photo => photo.asset));
+for (let photo = 1; photo <= galleryAssets.size; photo++) {
+  assert(galleryAssets.has(`assets/photo-${photo}.jpg`), `Missing gallery catalog entry for photograph ${photo}.`);
 }
 for (let photo = 1; photo <= 14; photo++) assert(existsSync(path.join(dist, `assets/intro-photo-${photo}.jpg`)), `Missing intro photograph ${photo}.`);
 for (const name of ['camera-shutter', 'soft-scroll']) {

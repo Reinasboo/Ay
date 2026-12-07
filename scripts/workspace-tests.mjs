@@ -47,9 +47,11 @@ test('collection passwords are salted and checked without storing plaintext', ()
 test('signed sessions reject tampering, wrong purposes, and expired sessions', () => {
   const session = { kind: 'owner', userId: 'owner-id', exp: Date.now() + 60_000 };
   const signed = sealSession(session);
+  const [payload, signature] = signed.split('.');
+  const alteredSignature = `${signature[0] === 'A' ? 'B' : 'A'}${signature.slice(1)}`;
   assert.deepEqual(openSession(signed, 'owner'), session);
   assert.equal(openSession(signed, 'client'), null);
-  assert.equal(openSession(`${signed.slice(0, -1)}x`, 'owner'), null);
+  assert.equal(openSession(`${payload}.${alteredSignature}`, 'owner'), null);
   assert.equal(openSession(sealSession({ ...session, exp: Date.now() - 1 }), 'owner'), null);
 });
 

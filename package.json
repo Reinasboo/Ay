@@ -5,8 +5,8 @@
   "description": "Evayoung Photography portfolio and private client workspace.",
   "type": "module",
   "scripts": {
-    "build": "node scripts/check-deployment.mjs",
-    "check": "node scripts/check-deployment.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs",
     "test": "node --test scripts/workspace-tests.mjs"
   }
 }

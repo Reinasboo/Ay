@@ -1,6 +1,6 @@
-const formSubmitForms = document.querySelectorAll('.booking-form');
+const inquiryForms = document.querySelectorAll('.booking-form');
 
-formSubmitForms.forEach(form => {
+inquiryForms.forEach(form => {
   const dialog = form.closest('dialog');
   if (dialog) {
     dialog.addEventListener('close', () => {
@@ -29,24 +29,28 @@ formSubmitForms.forEach(form => {
     status.dataset.state = 'sending';
     fallback.hidden = true;
 
+    const accessKey = window.WEB3FORMS_ACCESS_KEY?.trim();
+    if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+      status.textContent = 'The enquiry form is not configured yet. Please email Evayoung Photography directly.';
+      status.dataset.state = 'error';
+      fallback.hidden = false;
+      submit.disabled = false;
+      submit.textContent = originalLabel;
+      return;
+    }
+
     try {
-      const endpoint = form.action.replace(
-        'https://formsubmit.co/',
-        'https://formsubmit.co/ajax/'
-      );
-      const response = await fetch(endpoint, {
+      const payload = Object.fromEntries(new FormData(form).entries());
+      payload.access_key = accessKey;
+      const response = await fetch(form.action, {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new URLSearchParams(new FormData(form))
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
       });
 
-      if (!response.ok) {
-        throw new Error(`The form service returned ${response.status}.`);
-      }
-
       const result = await response.json();
-      if (result?.success !== 'true' && result?.success !== true) {
-        throw new Error(result?.message || 'The form service did not accept the enquiry.');
+      if (!response.ok || result?.success !== true) {
+        throw new Error(result?.message || result?.body?.message || `Web3Forms returned ${response.status}.`);
       }
 
       const name = form.elements.namedItem('name').value.trim();
@@ -55,7 +59,7 @@ formSubmitForms.forEach(form => {
       status.textContent = `Thank you${name ? `, ${name}` : ''}. Your enquiry was submitted. We’ll reply to the email you provided.`;
       status.dataset.state = 'success';
     } catch (error) {
-      console.error('Booking form submission failed:', error);
+      console.error('Web3Forms enquiry submission failed:', error);
       status.textContent = 'We couldn’t send your enquiry just now. Please try again or email Evayoung Photography directly.';
       status.dataset.state = 'error';
       fallback.hidden = false;

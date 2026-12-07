@@ -9,7 +9,7 @@ The UI is served from `dist/`. Vercel Node functions live in `api/`. Supabase su
 1. Create a Supabase project in a region appropriate for the photographer and clients.
 2. In the Supabase SQL Editor, run [`20261120000000_private_client_workspace.sql`](../supabase/migrations/20261120000000_private_client_workspace.sql). This creates the tables and guarded RPCs, enables row-level security, and creates the private `client-galleries` bucket with a 50 MB image limit.
 3. In Supabase Auth, create the photographer’s email/password account. Copy its user UUID; this is the only account permitted to manage collections.
-4. Configure these Vercel environment variables for Preview and Production:
+4. Configure these Vercel environment variables for Preview and Production. For local Vercel development, copy `.env.example` to `.env` and enter the corresponding values:
 
    | Variable | Value |
    | --- | --- |
@@ -19,11 +19,12 @@ The UI is served from `dist/`. Vercel Node functions live in `api/`. Supabase su
    | `OWNER_USER_ID` | Photographer’s Supabase Auth user UUID |
    | `WORKSPACE_SESSION_SECRET` | At least 32 random bytes, used to sign HttpOnly sessions and rate-limit identifiers |
    | `APP_ORIGIN` | Optional canonical site origin, such as `https://www.example.com`; omit to use the request host |
+   | `WEB3FORMS_ACCESS_KEY` | Public enquiry-form key; the build embeds it in the public static config, so it is not a server secret |
    Never add the service-role key to `dist/`, a `NEXT_PUBLIC_*` variable, or any client-side script. Keep the Supabase project’s anonymous access to the workspace tables disabled; the migration deliberately grants no table access to `anon` or `authenticated`.
 
 5. Deploy a Vercel Preview from the project root (the directory containing `vercel.json`). Verify the photographer login, private upload, collection password, proof selection cap, selection submission/reopen flow, final-image download, expiry, republishing, and manual deletion before Production.
 
-The repository includes a placeholder-only [`.env.example`](../.env.example). For local API testing, use Vercel’s local development environment with the same server-side variables; `python -m http.server` only previews the static pages and cannot run API functions.
+The repository includes a placeholder-only [`.env.example`](../.env.example). The local `.env` file is ignored by Git. Generate a session secret with `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"` and use the output for `WORKSPACE_SESSION_SECRET`. For local API testing, use Vercel’s local development environment with the same server-side variables; `python -m http.server` only previews the static pages and cannot run API functions.
 
 ## How it works
 

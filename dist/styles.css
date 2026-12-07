@@ -20,7 +20,4 @@ body.opening .skip-link{display:none}
 .shutter-motion{width:34px;height:34px;position:absolute;top:3px;left:0}
 .shutter-fallback{color:#d2bf9e;display:grid;place-items:center;width:100%;height:100%;font-size:25px}
 .shutter-motion.motion-ready .shutter-fallback{display:none}
-.motion-credits{padding:0 0 24px;color:#99988e;font:8px/1.8 var(--sans);letter-spacing:.5px}
-.motion-credits summary{cursor:pointer;width:max-content}
-.motion-credits p{margin:10px 0 0;line-height:2}
 @media(max-width:800px){.explore .scroll-motion-wrap .lottie-icon{inset:2px 6px}.about-introduction{padding-left:43px}.shutter-motion{width:28px;height:28px}}

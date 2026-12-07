@@ -206,6 +206,19 @@
     margin-top: 38px;
   }
 
+  .page-header .section-label {
+    gap: 12px;
+    font-size: 7px;
+    letter-spacing: 1.2px;
+  }
+
+  .page-header .section-label span:last-child {
+    max-width: none;
+    text-align: right;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
   .service-family-title {
     font-size: 25px;
   }
@@ -381,12 +394,6 @@
   opacity: 1;
 }
 
-.form-privacy {
-  margin: 20px 0 0;
-  color: #9c978a;
-  font: 10px/1.7 var(--sans);
-}
-
 .form-status {
   min-height: 1.5em;
   margin: 12px 0 0;
@@ -475,5 +482,35 @@
   .booking-fields select,
   .booking-fields textarea {
     font-size: 16px;
+  }
+}
+
+.hero-rule .hero-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 0 3px;
+  border-bottom: 1px solid #c9a875;
+  color: #c0bbaf;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.hero-rule .hero-contact b {
+  margin-left: 0;
+  color: var(--accent);
+}
+
+.hero-rule .hero-contact:hover {
+  color: var(--paper);
+}
+
+@media (max-width: 700px) {
+  .hero-rule .hero-contact {
+    font-size: 8px;
+    letter-spacing: 0.9px;
   }
 }

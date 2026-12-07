@@ -15,9 +15,13 @@ Open http://localhost:4173. Check the intro, gallery filters, Gallery/Index swit
 
 ## Booking and enquiry submissions
 
-The booking form submits to **FormSubmit** at the recipient address configured in the form markup in `dist/index.html` and `dist/pages.js`. FormSubmit sends the submission to the configured inbox and retains submissions for up to 30 days. The form collects a name, reply email, photography type, and message; phone, preferred date, and location are optional.
+The public enquiry forms submit directly from the browser to [Web3Forms](https://web3forms.com/). Copy `.env.example` to `.env` and set `WEB3FORMS_ACCESS_KEY` from the Web3Forms dashboard, or set it as a Vercel environment variable for the deployment. The build writes that value to `dist/web3forms-config.js`; it is designed for browser use and is visible to visitors, so it is not a server secret. Where your Web3Forms plan allows it, restrict the key to your website’s domain. The forms collect a name, reply email, photography type, and message; phone, preferred date, and location are optional.
 
-On the first real submission, FormSubmit may send an activation email to the recipient. Open that message and confirm the form before expecting enquiries to be delivered. Form submissions can be tested locally, but use a real submission only when you are ready to activate the inbox. The forms use FormSubmit's AJAX endpoint for an in-page success or error state, with a normal POST fallback when JavaScript is unavailable.
+The homepage and service/category enquiry dialogs share the same config and AJAX handler. A missing key is reported in the form and reveals a direct email link instead of sending a broken request. To verify the integration without sending a real enquiry, use a browser test with the Web3Forms request mocked. A real submission requires a configured key and should only be used when you are ready to receive enquiries. The form privacy copy links to Web3Forms’ privacy policy; avoid collecting sensitive information in enquiry messages.
+
+## Favicon and social previews
+
+The Evayoung mark is used as the site favicon. Public pages include Open Graph and large-image Twitter card metadata, backed by the 1200 × 630 `dist/assets/evayoung-social.jpg` preview. Vercel deployment URLs are detected during the build. If the site uses a custom domain or another host, set `APP_ORIGIN` to its canonical HTTPS origin (for example, `https://www.example.com`) in `.env` or the deployment environment so share links and image URLs are absolute.
 
 ## Deploy from Git
 
@@ -36,7 +40,7 @@ On the first real submission, FormSubmit may send an activation email to the rec
 | Install Command | Empty / skip |
 | Environment Variables | Required for workspace; see `private-workspace.md` |
 
-5. Add the Supabase workspace variables to the Vercel project before testing the private workspace. Choose **Deploy** only when ready. Open the deployment URL and repeat the interaction checks.
+5. Add `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `OWNER_USER_ID`, and `WORKSPACE_SESSION_SECRET` to the Vercel project before testing the private workspace. Set `WEB3FORMS_ACCESS_KEY` to configure the enquiry forms. Choose **Deploy** only when ready. Open the deployment URL and repeat the interaction checks.
 
 Do not set the Root Directory to `dist`: the configuration and validation script live one directory above it. The prior `.openai` configuration is unrelated to Vercel and is excluded from CLI uploads.
 
@@ -58,10 +62,11 @@ macOS/Linux users can use `npx` instead of `npx.cmd`. The first run may ask you 
 
 ## Content to personalize
 
-- Replace the eight sample photographs in `dist/assets/` and update their descriptions in `dist/app.js`.
+- Update curated gallery sources in `scripts/photo-catalog.json` and their descriptions/categories in `dist/app.js`; the current public gallery contains 37 photographs.
+- Replace `dist/assets/evayoung-social.jpg` if the branded social preview should feature a different photograph.
 - Replace the concept branding and About copy in `dist/index.html`.
-- Update the FormSubmit recipient in both `dist/index.html` and `dist/pages.js` if the booking inbox changes.
-- Creator credits and Lottie licenses are included in `dist/assets/lottie/` and the footer; retain them when deploying.
+- Change the recipient associated with the Web3Forms access key in the Web3Forms dashboard if the booking inbox changes.
+- Lottie license and source-attribution files are included in `dist/assets/lottie/`; retain them when deploying.
 - Typography loads from Google Fonts; photography, animation data, and playback runtimes are served locally.
 
 The supplied `404.html` handles missing pages. Section navigation uses URL fragments such as `/#about`, so no SPA catch-all rewrite is needed. Unknown file paths should return 404 rather than homepage HTML.

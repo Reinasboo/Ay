@@ -22,7 +22,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 1px solid 
 .skip-link:focus { top: 16px; }
 .client-header { min-height: 94px; display: flex; align-items: center; justify-content: space-between; padding: 0 6%; border-bottom: 1px solid var(--client-line); }
 .client-brand { display: flex; align-items: center; font: 400 34px/1 var(--client-serif); }
-.brand-slash { margin: 0 5px; font-size: 32px; font-weight: 300; }
+.client-brand::before { content: ""; flex: 0 0 42px; width: 42px; height: 42px; margin-right: 11px; background: url("assets/evayoung-mark.svg") center / contain no-repeat; }
+.brand-slash { display: none; }
 .brand-caption { margin: 2px 0 0 13px; padding-left: 13px; border-left: 1px solid var(--client-line); font: 7px/1.7 var(--client-sans); letter-spacing: 1.2px; }
 .private-label { color: var(--client-muted); font-size: 7px; letter-spacing: 1.4px; }
 .private-label span { margin-right: 7px; color: var(--client-accent); font-size: 7px; }
