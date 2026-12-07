@@ -95,6 +95,15 @@ function files(directory) {
 
 const allFiles = files(dist);
 const apiFiles = files(path.join(root, 'api'));
+const apiFunctionCount = apiFiles.filter(file => file.endsWith('.js')).length;
+assert(apiFunctionCount <= 12, `Vercel Hobby allows at most 12 Serverless Functions; found ${apiFunctionCount}.`);
+for (const [source, destination] of [
+  ['/api/owner/publish', '/api/owner/collection?action=publish'],
+  ['/api/owner/selection-reopen', '/api/owner/collection?action=reopen-selections'],
+]) {
+  assert(config.rewrites?.some(rewrite => rewrite.source === source && rewrite.destination === destination),
+    `Missing API rewrite from ${source} to ${destination}.`);
+}
 let checkedReferences = 0;
 function checkReference(reference, source) {
   if (!reference || /^(?:[a-z][a-z\d+.-]*:|#|\/\/)/i.test(reference)) return;
@@ -155,5 +164,5 @@ for (const name of ['camera-shutter', 'soft-scroll']) {
   assert(animation.layers?.length && animation.op > animation.ip, `Invalid Lottie asset: ${name}`);
 }
 const bytes = allFiles.reduce((total, filename) => total + statSync(filename).size, 0);
-console.log(`Deployment check passed: ${allFiles.length} static files, ${apiFiles.filter(file => file.endsWith('.js')).length} API files, ${checkedReferences} local references, ${(bytes / 1024 / 1024).toFixed(2)} MB.`);
+console.log(`Deployment check passed: ${allFiles.length} static files, ${apiFunctionCount} API files, ${checkedReferences} local references, ${(bytes / 1024 / 1024).toFixed(2)} MB.`);
 console.log('Vercel project root must include api/ and vercel.json; configure the Supabase environment variables before using the workspace.');

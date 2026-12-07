@@ -8,6 +8,14 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/api/owner/publish",
+      "destination": "/api/owner/collection?action=publish"
+    },
+    {
+      "source": "/api/owner/selection-reopen",
+      "destination": "/api/owner/collection?action=reopen-selections"
+    },
+    {
       "source": "/collection/:token",
       "destination": "/client.html?collection=:token"
     }

@@ -9,8 +9,36 @@ async function ownedCollection(id, ownerId, select = '*') {
 }
 
 export default withErrors(async (req, res) => {
+  const action = req.query?.action;
+  if (action !== undefined) requireMethod(req, 'POST');
   assertSameOrigin(req);
   const owner = await requireOwner(req, res);
+  if (action !== undefined) {
+    const body = readJson(req);
+    const collectionId = requireUuid(body.id);
+
+    if (action === 'publish') {
+      const rows = await dbRpc('publish_client_collection', {
+        p_collection_id: collectionId,
+        p_owner_id: owner.id,
+      });
+      const collection = Array.isArray(rows) ? rows[0] : rows;
+      if (!collection) throw new ApiError(404, 'That collection could not be found.');
+      return res.status(200).json({ collection: safeCollection(collection) });
+    }
+
+    if (action === 'reopen-selections') {
+      const count = await dbRpc('reopen_client_selections', {
+        p_collection_id: collectionId,
+        p_owner_id: owner.id,
+      });
+      if (count == null) throw new ApiError(404, 'That collection could not be found.');
+      return res.status(200).json({ selectionCount: Number(count) });
+    }
+
+    throw new ApiError(400, 'Choose a valid collection action.');
+  }
+
   const id = requireUuid(req.query?.id);
 
   if (req.method === 'GET') {
