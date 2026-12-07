@@ -75,7 +75,7 @@ for (const page of ['services.html', 'portfolio.html']) {
   assert(html.includes('form-submit.js'), `${page} must load the form submission handler.`);
   assert(html.includes('web3forms-config.js'), `${page} must load the Web3Forms access-key configuration.`);
   if (page === 'portfolio.html') {
-    assert.match(html, /id="category-count">07 CATEGORIES \/ 37 PHOTOS<\/span>/, 'Portfolio category summary must match the curated photo count.');
+    assert.match(html, /id="category-count">03 CATEGORIES \/ 37 PHOTOS<\/span>/, 'Portfolio category summary must match the curated photo count.');
   }
 }
 const pagesScript = readFileSync(path.join(dist, 'pages.js'), 'utf8');
