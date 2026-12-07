@@ -75,12 +75,29 @@ function collectionState(collection) {
 function renderCollections() {
   const openCount = collections.filter(item => item.status === 'published' && Date.parse(item.accessExpiresAt || 0) > Date.now()).length;
   const readyCount = collections.filter(item => item.status !== 'published' && item.status !== 'deleting' && item.photoCounts.proofs > 0).length;
+  const searchTerm = $('#collection-search').value.trim().toLocaleLowerCase();
+  const selectedStatus = $('#collection-status-filter').value;
+  const visibleCollections = collections.filter(collection => {
+    const text = `${collection.title} ${collection.clientName || ''}`.toLocaleLowerCase();
+    const state = collectionState(collection);
+    const matchesSearch = !searchTerm || text.includes(searchTerm);
+    const matchesStatus = selectedStatus === 'all'
+      || (selectedStatus === 'draft' && state === 'Draft')
+      || (selectedStatus === 'open' && state === 'Open to client')
+      || (selectedStatus === 'expired' && state === 'Access expired')
+      || (selectedStatus === 'deleting' && state === 'Removal pending');
+    return matchesSearch && matchesStatus;
+  });
   $('#active-count').textContent = String(openCount).padStart(2, '0');
   $('#total-count').textContent = String(collections.length).padStart(2, '0');
   $('#ready-count').textContent = String(readyCount).padStart(2, '0');
-  $('#collection-list-count').textContent = `${String(collections.length).padStart(2, '0')} COLLECTION${collections.length === 1 ? '' : 'S'}`;
+  const hasFilters = Boolean(searchTerm) || selectedStatus !== 'all';
+  $('#collection-list-count').textContent = hasFilters
+    ? `${visibleCollections.length} OF ${collections.length} COLLECTIONS`
+    : `${String(collections.length).padStart(2, '0')} COLLECTION${collections.length === 1 ? '' : 'S'}`;
   $('#empty-state').hidden = collections.length > 0;
-  collectionList.innerHTML = collections.map(collection => {
+  $('#collection-no-results').hidden = collections.length === 0 || visibleCollections.length > 0;
+  collectionList.innerHTML = visibleCollections.map(collection => {
     const state = collectionState(collection);
     const date = collection.shootDate
       ? new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(`${collection.shootDate}T00:00:00Z`))
@@ -88,7 +105,7 @@ function renderCollections() {
     const mediaCount = collection.photoCounts.proofs + collection.photoCounts.finals;
     return `<button class="collection-card" type="button" data-open-collection="${escapeHtml(collection.id)}">
       <span><span class="card-status">${escapeHtml(state)}</span><h3>${escapeHtml(collection.title)}</h3><p>${escapeHtml(collection.clientName || 'Client not named')} · ${escapeHtml(date)}</p></span>
-      <span class="card-count"><strong>${String(mediaCount).padStart(2, '0')}</strong><span>PHOTOS</span></span>
+      <span class="card-count"><strong>${String(mediaCount).padStart(2, '0')}</strong><span>${collection.photoCounts.proofs} proofs<br>${collection.photoCounts.finals} finals</span></span>
     </button>`;
   }).join('');
 }
@@ -476,6 +493,14 @@ $('#new-collection-button').addEventListener('click', () => {
   $('#create-form').hidden = false;
   $('#create-form').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   $('#create-form').elements.title.focus();
+});
+$('#collection-search').addEventListener('input', renderCollections);
+$('#collection-status-filter').addEventListener('change', renderCollections);
+$('#clear-collection-filters').addEventListener('click', () => {
+  $('#collection-search').value = '';
+  $('#collection-status-filter').value = 'all';
+  renderCollections();
+  $('#collection-search').focus();
 });
 $$('[data-open-create]').forEach(button => button.addEventListener('click', () => $('#new-collection-button').click()));
 $('#cancel-create').addEventListener('click', () => { $('#create-form').hidden = true; });

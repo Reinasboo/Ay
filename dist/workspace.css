@@ -79,6 +79,16 @@ h1 i, h2 i { font-weight: 300; }
 .list-heading { display: flex; justify-content: space-between; align-items: baseline; margin: 53px 0 17px; border-bottom: 1px solid var(--workspace-line); padding-bottom: 12px; }
 .list-heading h2 { margin: 0; font: 400 31px/1 var(--workspace-serif); }
 .list-heading > span { color: var(--workspace-muted); font-size: 7px; letter-spacing: 1.3px; }
+.collection-tools { display: flex; align-items: end; gap: 22px; margin: 22px 0 17px; }
+.collection-search, .collection-status { display: grid; gap: 8px; }
+.collection-search { flex: 1 1 300px; max-width: 480px; }
+.collection-search input, .collection-status select { min-height: 44px; border: 1px solid var(--workspace-line); border-radius: 0; padding: 10px 13px; background: #ffffff04; color: var(--workspace-paper); font: 11px var(--workspace-sans); }
+.collection-search input::placeholder { color: #85847b; }
+.collection-status select { min-width: 190px; }
+.collection-status option { background: var(--workspace-panel); color: var(--workspace-paper); }
+.collection-no-results { padding: 30px 22px; border: 1px dashed var(--workspace-line); text-align: center; }
+.collection-no-results p { margin: 0 0 8px; color: var(--workspace-muted); font-size: 11px; }
+.collection-no-results .text-button { min-height: 40px; }
 .collection-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .collection-card { display: grid; grid-template-columns: 1fr auto; gap: 16px; width: 100%; min-height: 130px; align-items: center; border: 1px solid var(--workspace-line); padding: 22px 24px; background: #ffffff03; text-align: left; transition: border-color .18s ease, background-color .18s ease; }
 .collection-card:hover { border-color: #c9a8759c; background: #ffffff07; }
@@ -87,7 +97,7 @@ h1 i, h2 i { font-weight: 300; }
 .collection-card .card-count { text-align: right; white-space: nowrap; }
 .card-status { color: var(--workspace-accent); font-size: 7px; letter-spacing: 1px; text-transform: uppercase; }
 .card-count strong { display: block; font: 400 23px/1 var(--workspace-serif); }
-.card-count span { color: var(--workspace-muted); font-size: 7px; letter-spacing: .8px; }
+.card-count span { display: block; margin-top: 5px; color: var(--workspace-muted); font-size: 8px; line-height: 1.65; }
 .empty-state { padding: 76px 24px; border: 1px solid var(--workspace-line); text-align: center; }
 .empty-mark { display: block; color: var(--workspace-accent); font-size: 26px; }
 .empty-state h3 { margin: 14px 0 8px; font: 400 33px/1 var(--workspace-serif); }
@@ -160,6 +170,9 @@ h1 i, h2 i { font-weight: 300; }
   .workspace-stats span { font-size: 28px; }
   .workspace-stats p { margin-top: 5px; font-size: 6px; line-height: 1.5; }
   .collection-list { grid-template-columns: 1fr; }
+  .collection-tools { align-items: stretch; flex-direction: column; gap: 14px; }
+  .collection-search { max-width: none; }
+  .collection-status select { width: 100%; }
   .collection-card { min-height: 116px; padding: 18px; }
   .collection-heading { display: block; }
   .collection-heading .button { margin-top: 22px; }

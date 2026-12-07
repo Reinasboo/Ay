@@ -77,7 +77,12 @@
         </form>
 
         <div class="list-heading"><h2>Your collections</h2><span id="collection-list-count">0 COLLECTIONS</span></div>
+        <div class="collection-tools" role="search">
+          <label class="collection-search"><span class="eyebrow">FIND A SHOOT</span><input id="collection-search" type="search" autocomplete="off" placeholder="Search collection or client"></label>
+          <label class="collection-status"><span class="eyebrow">SHOW</span><select id="collection-status-filter" aria-label="Filter collections by status"><option value="all">All collections</option><option value="draft">Drafts</option><option value="open">Open to clients</option><option value="expired">Expired</option><option value="deleting">Removal pending</option></select></label>
+        </div>
         <div id="collection-list" class="collection-list" aria-live="polite"></div>
+        <div id="collection-no-results" class="collection-no-results" role="status" hidden><p>No collections match those filters.</p><button id="clear-collection-filters" class="text-button" type="button">CLEAR SEARCH AND FILTERS</button></div>
         <div id="empty-state" class="empty-state" hidden>
           <span class="empty-mark" aria-hidden="true">◎</span>
           <h3>Your next gallery starts here.</h3>
