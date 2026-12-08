@@ -410,14 +410,6 @@ grant execute on function public.submit_client_selections(uuid) to service_role;
 grant execute on function public.mark_collection_photo_deleting(uuid, uuid) to service_role;
 grant execute on function public.delete_collection_photo(uuid, uuid) to service_role;
 
-drop policy if exists workspace_bucket_server_only on storage.objects;
-alter table storage.objects enable row level security;
-create policy workspace_bucket_server_only
-  on storage.objects as restrictive
-  for all to anon, authenticated
-  using (bucket_id <> 'client-galleries')
-  with check (bucket_id <> 'client-galleries');
-
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
   'client-galleries',
