@@ -28,10 +28,10 @@ const photographs = [
   {id:15,title:'A portrait in bronze',category:'portraits',label:'Portraits & editorial',description:'A woman poses in a dark brown outfit with gold embroidery.'},
   {id:6,title:'Studio portrait',category:'portraits',label:'Portraits & editorial',description:'A relaxed studio portrait in warm, natural tones.'},
   {id:7,title:'Beauty in focus',category:'portraits',label:'Portraits & editorial',description:'A beauty portrait styled for a skincare editorial.'},
-  {id:32,title:'The look in burgundy',category:'portraits',label:'Portraits & editorial',description:'A woman in a burgundy outfit and matching headwrap poses against a dark green backdrop.'},
-  {id:33,title:'A portrait in burgundy',category:'portraits',label:'Portraits & editorial',description:'A full-length portrait of a woman in burgundy traditional clothing.'},
-  {id:34,title:'Behind the fan',category:'portraits',label:'Portraits & editorial',description:'A woman in burgundy holds an ornate fan in front of her face.'},
-  {id:35,title:'An elegant gesture',category:'portraits',label:'Portraits & editorial',description:'A woman in burgundy poses with an ornate fan against a dark green backdrop.'},
+  {id:32,title:'The look in burgundy',category:'weddings',label:'Weddings & couples',description:'A woman in a burgundy outfit and matching headwrap poses against a dark green backdrop.'},
+  {id:33,title:'A portrait in burgundy',category:'weddings',label:'Weddings & couples',description:'A full-length portrait of a woman in burgundy traditional clothing.'},
+  {id:34,title:'Behind the fan',category:'weddings',label:'Weddings & couples',description:'A woman in burgundy holds an ornate fan in front of her face.'},
+  {id:35,title:'An elegant gesture',category:'weddings',label:'Weddings & couples',description:'A woman in burgundy poses with an ornate fan against a dark green backdrop.'},
   {id:4,title:'Family tradition',category:'family',label:'Family & maternity',description:'A family sharing a moment in traditional clothing.'},
   {id:5,title:'Family portrait',category:'family',label:'Family & maternity',description:'A family portrait in coordinated traditional clothing.'},
   {id:14,title:'Family in blue',category:'family',label:'Family & maternity',description:'A family sits together for a portrait in coordinated blue outfits.'},
@@ -42,11 +42,11 @@ const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
 const query=new URLSearchParams(location.search);
 let reduced=motionQuery.matches||query.get('reduce')==='1';
 document.documentElement.classList.toggle('reduce-motion',reduced);
-let visiblePhotos=[...photographs],viewerPhotos=visiblePhotos,photoIndex=0,lastPhotoTrigger=null;
+let viewerPhotos=[],photoIndex=0,lastPhotoTrigger=null;
 const stories=[
- {title:'Weddings',subtitle:'The people and moments in between.',category:'WEDDINGS',ids:[1,3],image:'assets/story-photo-1.jpg',thumbnail:'assets/story-thumb-1.jpg',alt:'A couple dressed for their wedding standing together.',text:'Wedding photographs that leave room for the people, traditions, and small moments that make the day yours.'},
- {title:'Portraits',subtitle:'Personal, relaxed, and true to you.',category:'PORTRAITS',ids:[2,7],image:'assets/story-photo-2.jpg',thumbnail:'assets/story-thumb-2.jpg',alt:'A woman in a green outfit seated for a portrait.',text:'Portraits shaped around your style, with simple direction and time to feel comfortable.'},
- {title:'Family moments',subtitle:'Photos of the people closest to you.',category:'FAMILY',ids:[5,8],image:'assets/story-photo-3.jpg',thumbnail:'assets/story-thumb-3.jpg',alt:'An expecting couple together during a maternity session.',text:'Family and maternity photographs that keep the focus on the people and moments you want to remember.'}
+ {title:'Weddings',subtitle:'The people and moments in between.',category:'WEDDINGS',ids:photoSeries[4].ids,image:'assets/story-photo-1.jpg',thumbnail:'assets/story-thumb-1.jpg',alt:'A couple dressed for their wedding standing together.',text:'Wedding photographs that leave room for the people, traditions, and small moments that make the day yours.'},
+ {title:'Portraits',subtitle:'Personal, relaxed, and true to you.',category:'PORTRAITS',ids:photoSeries[1].ids,image:'assets/story-photo-2.jpg',thumbnail:'assets/story-thumb-2.jpg',alt:'A woman in a green outfit seated for a portrait.',text:'Portraits shaped around your style, with simple direction and time to feel comfortable.'},
+ {title:'Family moments',subtitle:'Photos of the people closest to you.',category:'FAMILY',ids:photoSeries[6].ids,image:'assets/story-photo-3.jpg',thumbnail:'assets/story-thumb-3.jpg',alt:'An expecting couple together during a maternity session.',text:'Family and maternity photographs that keep the focus on the people and moments you want to remember.'}
 ];
 let activeTransition=null;
 function transitionDOM(update){
@@ -70,14 +70,17 @@ function openPhoto(list,index,trigger){
 }
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});
 function renderGallery(filter='all'){
-  visiblePhotos=photographs.filter(p=>filter==='all'||p.category===filter);
-  $('#gallery').replaceChildren(...visiblePhotos.map((p,i)=>{
-    const button=document.createElement('button');button.className='photo-card reveal';button.setAttribute('aria-label',`View ${p.title}`);
-    button.innerHTML=`<span class="photo-number">${String(i+1).padStart(2,'0')} / ${String(visiblePhotos.length).padStart(2,'0')}</span><div class="image-wrap"><img src="assets/photo-${p.id}.jpg" alt="${p.description}" loading="lazy" decoding="async"><div class="view-photo"><span>VIEW PHOTO ↗</span></div></div><div class="photo-meta"><span class="photo-name">${p.title}</span><span class="photo-category">${p.label} <span aria-hidden="true">↗</span></span></div>`;
+  const albums=photoSeries.filter(album=>filter==='all'||album.category===filter);
+  $('#gallery').replaceChildren(...albums.map((album,i)=>{
+    const photos=album.ids.map(id=>photographs.find(photo=>photo.id===id));
+    const p=photos[0];
+    const button=document.createElement('button');button.className='photo-card reveal';button.setAttribute('aria-label',`View ${album.title}, ${photos.length} photos`);
+    button.innerHTML=`<span class="photo-number">${String(i+1).padStart(2,'0')} / ${String(albums.length).padStart(2,'0')}</span><div class="image-wrap"><img src="assets/photo-${p.id}.jpg" alt="${p.description}" loading="lazy" decoding="async"><div class="view-photo"><span>VIEW SERIES ↗</span></div></div><div class="photo-meta"><span class="photo-name">${album.title}</span><span class="photo-category">${photos.length} photos <span aria-hidden="true">↗</span></span></div>`;
+    button.dataset.series=p.id;
     button.querySelector('img').style.viewTransitionName=`frame-${p.id}`;
-    button.addEventListener('click',()=>openPhoto(visiblePhotos,i,button));observer.observe(button);return button;
+    button.addEventListener('click',()=>openPhoto(photos,0,button));observer.observe(button);return button;
   }));
-  $('#collection-count').textContent=`${String(visiblePhotos.length).padStart(2,'0')} PHOTOS / ${filter==='all'?'ALL':filter.toUpperCase()}`;
+  $('#collection-count').textContent=`${albums.length} SERIES / ${albums.reduce((sum,a)=>sum+a.ids.length,0)} PHOTOS`;
 }
 function updateFilterCounts(){
  document.querySelectorAll('[data-filter]').forEach(button=>{
@@ -267,10 +270,10 @@ rail.addEventListener('scroll',()=>{
 },{passive:true});
 updateStoryControls();
 const covers = [
-  ['Love', 'Stories', [37,36,34,32,33,35], '10%'],
-  ['Studio', 'Portraits', [23,2,27,10,11,15], '25%'],
-  ['Wedding', 'Days', [3,1,25,26,17,22], '23%'],
-  ['Family', 'Ties', [5,14,4,8], '25%']
+  ['Love', 'Stories', photoSeries[0].ids, '10%'],
+  ['Studio', 'Portraits', photoSeries[1].ids, '25%'],
+  ['Wedding', 'Days', photoSeries[2].ids, '23%'],
+  ['Family', 'Ties', photoSeries[3].ids, '25%']
 ];
 let coverIndex = 0;
 let coverRequest = 0;
@@ -306,4 +309,9 @@ $('.cover').addEventListener('keydown', event => {
 $('#play-reel').hidden = reduced || !window.gsap;
 $('#play-reel').onclick = startIntro;
 window.__ready = true;
-if (query.has('t') && !reduced && window.gsap) startIntro();
+if (!location.hash && !reduced && window.gsap) startIntro();
+document.documentElement.classList.remove('reel-first');
+if (location.hash === '#work' && query.has('series')) {
+  const selected = [...document.querySelectorAll('[data-series]')].find(card => card.dataset.series === query.get('series'));
+  selected?.click();
+}

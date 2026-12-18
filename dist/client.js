@@ -59,7 +59,7 @@ function renderProofs() {
   </figure>`).join('');
   $('#selection-submit-area').hidden = locked;
   $('#selection-complete').hidden = !locked;
-  $('#submit-selections').disabled = galleryData.proofs.filter(photo => photo.selected).length === 0;
+  $('#submit-selections').disabled = busySelection || !galleryData.proofs.some(photo => photo.selected);
   updateCounter();
 }
 

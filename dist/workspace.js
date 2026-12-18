@@ -130,7 +130,9 @@ function renderPhotoGrid(role) {
   const grid = role === 'proof' ? $('#proof-grid') : $('#final-grid');
   const empty = role === 'proof' ? $('#proof-empty') : $('#final-empty');
   grid.innerHTML = photos.map((photo, index) => `<figure class="owner-photo">
-    <img src="${escapeHtml(photo.url)}" alt="${escapeHtml(photo.name)}" loading="lazy">
+    ${Object.hasOwn(rawTypesByExtension, photo.name.split('.').pop().toLowerCase())
+      ? `<a class="pending-image raw-file" href="${escapeHtml(photo.url)}" download="${escapeHtml(photo.name)}">RAW ↓</a>`
+      : `<img src="${escapeHtml(photo.url)}" alt="${escapeHtml(photo.name)}" loading="lazy">`}
     <button class="photo-delete" type="button" data-delete-photo="${escapeHtml(photo.id)}" aria-label="Remove ${escapeHtml(photo.name)}">×</button>
     <figcaption><span title="${escapeHtml(photo.name)}">${escapeHtml(photo.name)}</span><span>${photo.publishedAt ? String(index + 1).padStart(2, '0') : 'NOT PUBLISHED'}</span></figcaption>
   </figure>`).join('') + pending.map(photo => `<figure class="owner-photo pending-photo">

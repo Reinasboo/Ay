@@ -180,3 +180,79 @@ body:has(.page-mobile-panel[open],.site-menu[open]) { overflow:hidden }
 @media (prefers-reduced-motion: reduce) {
   .service-row::before, .collection-card::before, .photo-card .image-wrap::before, .category-image::before { transition: none; }
 }
+
+/* Opening sequence */
+.reel-first .intro.finished { visibility:visible; opacity:1; transition:none }
+.reel-first body { overflow:hidden }
+.intro-bottom button { min-height:44px; font-size:11px; letter-spacing:.12em }
+.intro-photo { object-position:center 28% }
+
+/* Contact sheets */
+.work .gallery:not(.is-index), .page-section .category-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(36px,6vw,92px) clamp(18px,4vw,76px);
+  align-items:start;
+}
+.work .gallery:not(.is-index) .photo-card:nth-child(n),
+.page-section .category-grid .category-card:nth-child(n) {
+  grid-column:auto; margin:0; width:100%; min-width:0;
+}
+.work .gallery:not(.is-index) .photo-card:nth-child(n) .image-wrap,
+.page-section .category-grid .category-card:nth-child(n) .category-image { aspect-ratio:4/5 }
+.work .image-wrap img,.page-section .category-image img { object-position:50% 28%; filter:none }
+.work .gallery:not(.is-index) .photo-name,.category-grid .category-meta h3 {
+  font:normal clamp(26px,3.1vw,54px)/1.08 var(--serif); letter-spacing:-.035em;
+}
+.work .gallery-end { display:block; margin:60px auto 0; border-bottom:1px solid; padding:12px 0 }
+.service-family-title { align-items:center; justify-content:flex-start }
+.service-family-title span { margin-left:auto }
+.service-family-title img { width:clamp(64px,9vw,138px); aspect-ratio:4/5; object-fit:cover; object-position:center 25% }
+.service-group button.service-row { text-align:left; width:100%; color:inherit; background:transparent }
+.service-row:is(:hover,:focus-visible) .service-name { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.17em }
+@media(max-width:680px) {
+  .work .gallery:not(.is-index), .page-section .category-grid { grid-template-columns:1fr }
+  .service-family-title { gap:14px }
+  .service-family-title span { display:none }
+  .category-filter { flex-wrap:wrap }
+  .work .gallery:not(.is-index) .photo-meta { display:flex; align-items:baseline; justify-content:space-between; gap:10px }
+}
+
+/* Private sessions */
+@media(min-width:980px) {
+  .access-view,.login-view { position:relative; margin:10vh 10vw 12vh auto; width:35vw; max-width:560px }
+  .access-view::after,.login-view::after {
+    content:""; position:absolute; right:calc(100% + 8vw); top:0;
+    width:min(39vw,580px); height:max(100%,60vh);
+    background:url(assets/photo-31.jpg) center 30%/cover;
+  }
+  .login-view::after { background-image:url(assets/about-owner.jpg) }
+}
+.client-photo-grid figure,.owner-photo { margin:0 }
+.client-photo-grid .photo-select:disabled img { filter:none }
+.owner-photo figcaption,.photo-caption,.submit-area p,.selection-counter { font-size:12px; line-height:1.5 }
+.owner-photo .raw-file { color:#e1c79f; font-size:14px; text-underline-offset:5px }
+#proof-section .selection-counter {
+  position:sticky; top:10px; z-index:4; display:table; margin:0 0 14px auto;
+  background:#181815; color:#f5e8d5; padding:10px 14px; max-width:none;
+}
+.page-header:has(.page-portrait) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 30%;
+  gap:clamp(22px,3vw,50px);
+  align-items:center;
+}
+.page-header .page-portrait {
+  grid-column:2; grid-row:1/4;
+  width:100%; aspect-ratio:5/6; object-fit:cover; object-position:50% 24%;
+}
+.page-header:has(.page-portrait) > :is(h1,p,.section-label) { grid-column:1; margin:0; width:auto; justify-self:stretch }
+.page-header:has(.page-portrait) h1 { font-size:clamp(50px,7.5vw,142px) }
+.page-header:has(.page-portrait) p { max-width:40ch; text-align:left }
+.access-intro,.login-intro,.access-help,.login-note { font-size:13px; line-height:1.65 }
+@media(max-width:760px) {
+  .page-header:has(.page-portrait) { grid-template-columns:1fr; gap:22px }
+  .page-header .page-portrait { grid-column:1; grid-row:3; aspect-ratio:1.65; object-position:center 27% }
+  .page-header:has(.page-portrait) h1 { font-size:12vw }
+  .page-header:has(.page-portrait) p { font-size:14px }
+}

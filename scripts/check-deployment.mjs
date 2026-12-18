@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { runInNewContext } from 'node:vm';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = path.join(root, 'dist');
@@ -155,6 +156,15 @@ for (const photo of photoCatalog.assignments) {
 const galleryAssets = new Set(photoCatalog.assignments
   .filter(photo => photo.role === 'gallery')
   .map(photo => photo.asset));
+const seriesWindow = {};
+runInNewContext(readFileSync(path.join(dist, 'series.js'), 'utf8'), { window: seriesWindow });
+const seriesPhotos = Array.from(seriesWindow.photoSeries).flatMap(album => {
+  assert(album.title && album.ids.length, 'Every series needs a title and cover.');
+  assert(['weddings', 'portraits', 'family'].includes(album.category), 'Unknown series filter.');
+  return album.ids;
+});
+assert.deepEqual(seriesPhotos.sort((a, b) => a - b), Array.from(galleryAssets, (_, i) => i + 1),
+  'Each gallery photograph must appear in exactly one series.');
 for (let photo = 1; photo <= galleryAssets.size; photo++) {
   assert(galleryAssets.has(`assets/photo-${photo}.jpg`), `Missing gallery catalog entry for photograph ${photo}.`);
 }

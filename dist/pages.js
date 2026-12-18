@@ -46,11 +46,8 @@ document.querySelectorAll('.contact-trigger').forEach(button=>button.addEventLis
  const context=button.dataset.inquiry||'';
  const typeField=form.elements.namedItem('service_type');
  const lowerContext=context.toLowerCase();
- const serviceHint=lowerContext.includes('event')?'event':
-  lowerContext.includes('wedding')||lowerContext.includes('couple')?'wedding':
-  lowerContext.includes('family')||lowerContext.includes('maternity')?'family':
-  lowerContext.includes('birthday')?'birthday':
-  lowerContext.includes('portrait')?'portrait':'';
+ const serviceHint=['pre-wedding','couple','wedding','family','maternity','birthday','graduation',
+   'portrait','event','lifestyle','studio','outdoor','fashion','beauty'].find(word=>lowerContext.includes(word));
  const option=[...typeField.options].find(item=>serviceHint&&item.value.toLowerCase().includes(serviceHint));
  typeField.value=option?.value||'';
  form.elements.namedItem('enquiry_context').value=context||'General booking or photography enquiry';
@@ -60,3 +57,27 @@ document.querySelectorAll('.contact-trigger').forEach(button=>button.addEventLis
  contextLabel.hidden=false;
  dialog.showModal();
 }));
+
+const archive = document.querySelector('.category-grid');
+if (archive) {
+  const filters = document.querySelectorAll('.category-filter button');
+  function showSeries(category) {
+    const albums = window.photoSeries.filter(album => category === 'all' || album.category === category);
+    archive.innerHTML = albums.map(({title, ids}) => `
+      <article class="category-card">
+        <a href="index.html?series=${ids[0]}#work">
+          <div class="category-image"><img src="assets/photo-${ids[0]}.jpg" alt="" loading="lazy"></div>
+          <div class="category-meta"><h3>${title}</h3><span>${ids.length} photos ↗</span></div>
+        </a>
+      </article>`).join('');
+    const count = albums.reduce((total, album) => total + album.ids.length, 0);
+    document.getElementById('category-count').textContent = `${albums.length} SERIES / ${count} PHOTOS`;
+    filters.forEach(button => {
+      const active = button.dataset.category === category;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+  filters.forEach(button => button.addEventListener('click', () => showSeries(button.dataset.category)));
+  showSeries('all');
+}
