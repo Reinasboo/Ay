@@ -160,6 +160,10 @@ test('same-origin protection rejects cross-origin mutations', () => {
     ...sameOrigin,
     headers: { ...sameOrigin.headers, origin: 'https://attacker.example' },
   }), ApiError);
+  assert.throws(() => assertSameOrigin({
+    ...sameOrigin,
+    headers: { ...sameOrigin.headers, origin: 'https://attacker.example', 'x-forwarded-host': 'attacker.example' },
+  }), ApiError, 'forwarded host must not override the request host');
 });
 
 test('collection names and selection caps are validated at the API boundary', () => {

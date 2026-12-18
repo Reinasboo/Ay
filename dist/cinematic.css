@@ -1,0 +1,128 @@
+/* Final art-direction layer: cinematic contrast, quiet depth, and more deliberate states. */
+:root {
+  --cinema-gold: #d5af78;
+  --cinema-gold-dim: #ad8a5b;
+  --cinema-black: #0b0c0a;
+}
+
+::selection { background: var(--cinema-gold); color: var(--cinema-black); }
+html { scrollbar-color: #766246 #11120f; }
+body { text-rendering: optimizeLegibility; }
+
+/* Public portfolio */
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: ""; position: absolute; inset: 22px 4.5% 20px; pointer-events: none;
+  border-inline: 1px solid rgba(213,175,120,.13); z-index: -1;
+}
+.hero::after {
+  content: ""; position: absolute; width: 40vw; height: 40vw; right: -15vw; top: 15%;
+  border: 1px solid rgba(213,175,120,.1); border-radius: 50%; pointer-events: none; z-index: -1;
+}
+.hero-composition::before {
+  content: "STILL STORIES / 2026"; position: absolute; right: 0; top: 50%;
+  transform: rotate(90deg) translateX(50%); transform-origin: right center;
+  color: rgba(213,175,120,.48); font: 8px var(--sans); letter-spacing: 3px;
+}
+.float-photo img, .story-open > img, .photo-card .image-wrap, .category-image {
+  box-shadow: 0 24px 70px rgba(0,0,0,.18);
+}
+.float-photo figcaption { color: var(--cinema-gold-dim); }
+.story-open { box-shadow: 0 28px 80px rgba(0,0,0,.25); }
+.story-topline { color: rgba(240,237,229,.7); }
+.work, .page-section { position: relative; }
+.work::before, .page-section::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+  background: linear-gradient(90deg, transparent 0, transparent calc(50% - .5px), rgba(25,26,23,.08) 50%, transparent calc(50% + .5px));
+}
+.work-heading, .gallery, .collection-line, .page-section > * { position: relative; }
+.photo-card .image-wrap::before, .category-image::before {
+  content: ""; position: absolute; inset: 14px; z-index: 1; pointer-events: none;
+  border: 1px solid rgba(255,255,255,.17); opacity: 0; transition: opacity .4s ease;
+}
+.photo-card:hover .image-wrap::before, .category-card:hover .category-image::before { opacity: 1; }
+.photo-meta { border-bottom: 1px solid rgba(25,26,23,.1); padding-bottom: 14px; }
+.service-row { position: relative; overflow: hidden; }
+.service-row::before {
+  content: ""; position: absolute; inset: 0; transform: translateX(-101%); background: rgba(208,166,107,.08);
+  transition: transform .5s cubic-bezier(.22,1,.36,1); pointer-events: none;
+}
+.service-row:hover::before, .service-row:focus-within::before { transform: translateX(0); }
+.service-row > * { position: relative; }
+.page-header { background: radial-gradient(circle at 76% 40%, rgba(208,166,107,.1), transparent 28rem), var(--bg); }
+.page-header h1 i, .page-inquiry h2 i { text-shadow: 0 0 30px rgba(208,166,107,.18); }
+.contact-dialog, .page-contact, .lightbox {
+  box-shadow: 0 35px 120px rgba(0,0,0,.45);
+}
+
+/* Private client gallery */
+.client-page {
+  background: radial-gradient(circle at 85% 7%, rgba(208,166,107,.09), transparent 25rem), #10110f;
+}
+.client-header {
+  position: sticky; top: 0; z-index: 10; background: rgba(16,17,15,.9);
+  backdrop-filter: blur(18px); border-bottom-color: rgba(255,255,255,.13);
+}
+.private-label { color: var(--cinema-gold-dim); }
+.access-view { position: relative; padding-top: 22px; }
+.access-view::before {
+  content: ""; position: absolute; left: -26px; top: 0; width: 1px; height: 230px;
+  background: linear-gradient(var(--cinema-gold), transparent);
+}
+.access-view h1, .gallery-heading h1 { letter-spacing: -.065em; }
+.access-view h1 i, .gallery-heading h1 i { color: var(--cinema-gold); }
+.access-form input { border-bottom-color: rgba(213,175,120,.45); }
+.button-primary { box-shadow: 0 12px 30px rgba(208,166,107,.15); }
+.gallery-view { max-width: 1360px; }
+.gallery-heading { padding: 26px 0 44px; border-bottom-color: rgba(255,255,255,.17); }
+.gallery-client { color: var(--cinema-gold-dim); }
+.client-section { padding-block: 68px; border-bottom-color: rgba(255,255,255,.13); }
+.section-heading h2 { letter-spacing: -.055em; }
+.section-heading h2 i { color: var(--cinema-gold); }
+.photo-select { border-color: rgba(255,255,255,.1); box-shadow: 0 18px 50px rgba(0,0,0,.2); }
+.photo-select:hover { border-color: rgba(213,175,120,.7); }
+.photo-select[aria-pressed="true"] { box-shadow: 0 0 0 1px var(--cinema-gold), 0 20px 55px rgba(208,166,107,.15); }
+.photo-select[aria-pressed="true"]::after { background: var(--cinema-gold); }
+.photo-caption { letter-spacing: .2px; }
+.submit-area { border-top-color: rgba(213,175,120,.35); }
+.selection-complete { background: rgba(213,175,120,.05); box-shadow: 0 20px 50px rgba(0,0,0,.14); }
+
+/* Private photographer workspace */
+.workspace-page {
+  background: radial-gradient(circle at 82% 0%, rgba(208,166,107,.08), transparent 28rem), #10110f;
+}
+.workspace-header {
+  position: sticky; top: 0; z-index: 10; background: rgba(16,17,15,.9);
+  backdrop-filter: blur(18px); border-bottom-color: rgba(255,255,255,.13);
+}
+.workspace-brand { letter-spacing: -.04em; }
+.back-to-site:hover { color: var(--cinema-gold); }
+.dashboard-heading { padding-top: 84px; }
+.dashboard-heading h1, .collection-heading h1 { letter-spacing: -.065em; }
+.dashboard-heading h1 i, .collection-heading h1 i { color: var(--cinema-gold); }
+.workspace-stats { border-color: rgba(213,175,120,.26); }
+.workspace-stats span, .panel-number { color: var(--cinema-gold); }
+.collection-card { position: relative; overflow: hidden; box-shadow: 0 18px 50px rgba(0,0,0,.12); }
+.collection-card::before {
+  content: ""; position: absolute; inset: 0; transform: translateX(-101%); background: rgba(213,175,120,.07);
+  transition: transform .45s cubic-bezier(.22,1,.36,1); pointer-events: none;
+}
+.collection-card:hover::before { transform: translateX(0); }
+.collection-card > * { position: relative; }
+.workbench-panel { background: linear-gradient(135deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); box-shadow: 0 20px 60px rgba(0,0,0,.1); }
+.file-picker { border-color: rgba(213,175,120,.5); }
+.owner-photo { box-shadow: 0 16px 35px rgba(0,0,0,.18); }
+.owner-photo img { filter: none; }
+.selection-chip { background: rgba(213,175,120,.05); border-color: rgba(213,175,120,.3); }
+
+@media (max-width: 700px) {
+  .hero::before { inset-inline: 5%; }
+  .hero-composition::before { display: none; }
+  .access-view::before { left: -12px; height: 180px; }
+  .dashboard-heading { padding-top: 55px; }
+  .client-section { padding-block: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-row::before, .collection-card::before, .photo-card .image-wrap::before, .category-image::before { transition: none; }
+}

@@ -12,6 +12,7 @@ export default withErrors(async (req, res) => {
   const [photos, selected] = await Promise.all([
     dbSelect('collection_photos', {
       collection_id: `eq.${collection.id}`,
+      role: 'eq.proof',
       upload_status: 'eq.ready',
       published_at: 'not.is.null',
       order: 'created_at.asc',
@@ -34,11 +35,10 @@ export default withErrors(async (req, res) => {
       storageBucket(),
       photo.storage_path,
       signedUrlLifetime,
-      photo.role === 'final' ? photo.original_name : null,
+      null,
     ),
   })));
-  const finals = media.filter(photo => photo.role === 'final');
-  const proofs = media.filter(photo => photo.role === 'proof');
+  const proofs = media;
   return res.status(200).json({
     collection: {
       title: collection.title,
@@ -48,7 +48,7 @@ export default withErrors(async (req, res) => {
       selectionSubmittedAt: collection.selection_submitted_at,
     },
     proofs,
-    finals,
+    finals: [],
     selectionCount: selected.length,
   });
 });

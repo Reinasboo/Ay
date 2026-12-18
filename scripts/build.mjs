@@ -61,7 +61,7 @@ const escapeAttribute = value => value
   .replaceAll('"', '&quot;')
   .replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;');
-const socialImage = new URL('/assets/evayoung-social.jpg', publicOrigin).href;
+const socialImage = new URL('/assets/evayoung-social-v2.jpg', publicOrigin).href;
 const socialPages = [
   {
     file: 'index.html',
@@ -101,6 +101,7 @@ for (const page of socialPages) {
     `  <meta property="og:description" content="${description}">`,
     `  <meta property="og:url" content="${canonicalUrl}">`,
     `  <meta property="og:image" content="${socialImage}">`,
+    `  <meta property="og:image:secure_url" content="${socialImage}">`,
     '  <meta property="og:image:type" content="image/jpeg">',
     '  <meta property="og:image:width" content="1200">',
     '  <meta property="og:image:height" content="630">',

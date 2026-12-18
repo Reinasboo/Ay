@@ -64,16 +64,10 @@ function renderProofs() {
 }
 
 function renderFinals() {
-  const finals = galleryData.finals;
-  $('#final-section').hidden = finals.length === 0;
-  $('#final-count').textContent = `${String(finals.length).padStart(2, '0')} PHOTOS`;
-  $('#final-gallery').innerHTML = finals.map((photo, index) => `<figure class="client-photo">
-    <a class="photo-select" href="${escapeHtml(photo.url)}" target="_blank" rel="noopener" aria-label="Open final photo ${String(index + 1).padStart(2, '0')}">
-      <img src="${escapeHtml(photo.url)}" alt="${escapeHtml(photo.name)}" loading="lazy">
-    </a>
-    <figcaption class="photo-caption"><span>${escapeHtml(photo.name)}</span><span class="photo-number">${String(index + 1).padStart(2, '0')}</span></figcaption>
-    <a class="download-link" href="${escapeHtml(photo.url)}" target="_blank" rel="noopener">DOWNLOAD PHOTO ↓</a>
-  </figure>`).join('');
+  // Final originals stay private to the photographer workspace. The client receives
+  // proof previews for selection only; delivery happens outside this proofing link.
+  $('#final-section').hidden = true;
+  $('#final-gallery').replaceChildren();
 }
 
 function renderGallery() {

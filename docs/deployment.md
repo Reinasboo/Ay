@@ -21,7 +21,7 @@ The homepage and service/category enquiry dialogs share the same config and AJAX
 
 ## Favicon and social previews
 
-The Evayoung mark is used as the site favicon. Public pages include Open Graph and large-image Twitter card metadata, backed by the 1200 × 630 `dist/assets/evayoung-social.jpg` preview. Vercel deployment URLs are detected during the build. If the site uses a custom domain or another host, set `APP_ORIGIN` to its canonical HTTPS origin (for example, `https://www.example.com`) in `.env` or the deployment environment so share links and image URLs are absolute.
+The Evayoung mark is used as the site favicon. Public pages include Open Graph and large-image Twitter card metadata, backed by the 1200 × 630 `dist/assets/evayoung-social-v2.jpg` preview. Vercel deployment URLs are detected during the build. If the site uses a custom domain or another host, set `APP_ORIGIN` to its canonical HTTPS origin (for example, `https://www.example.com`) in `.env` or the deployment environment so share links and image URLs are absolute.
 
 ## Deploy from Git
 
@@ -63,7 +63,7 @@ macOS/Linux users can use `npx` instead of `npx.cmd`. The first run may ask you 
 ## Content to personalize
 
 - Update curated gallery sources in `scripts/photo-catalog.json` and their descriptions/categories in `dist/app.js`; the current public gallery contains 37 photographs.
-- Replace `dist/assets/evayoung-social.jpg` if the branded social preview should feature a different photograph.
+- Replace `dist/assets/evayoung-social-v2.jpg` if the branded social preview should feature a different photograph.
 - Replace the concept branding and About copy in `dist/index.html`.
 - Change the recipient associated with the Web3Forms access key in the Web3Forms dashboard if the booking inbox changes.
 - Lottie license and source-attribution files are included in `dist/assets/lottie/`; retain them when deploying.

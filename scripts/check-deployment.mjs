@@ -44,7 +44,7 @@ assert(existsSync(path.join(root, 'api')), 'Missing server-side workspace API.')
 assert(existsSync(path.join(root, 'supabase', 'migrations', '20261120000000_private_client_workspace.sql')), 'Missing workspace database migration.');
 const homeHtml = readFileSync(path.join(dist, 'index.html'), 'utf8');
 assert.doesNotMatch(homeHtml, /class="motion-credits"|Motion credits/i, 'The public homepage must not display motion credits.');
-const socialImagePath = path.join(dist, 'assets', 'evayoung-social.jpg');
+const socialImagePath = path.join(dist, 'assets', 'evayoung-social-v2.jpg');
 assert(existsSync(socialImagePath), 'Missing branded social preview image.');
 for (const [filename, route] of [['index.html', '/'], ['services.html', '/services'], ['portfolio.html', '/portfolio']]) {
   const html = readFileSync(path.join(dist, filename), 'utf8');
@@ -56,7 +56,7 @@ for (const [filename, route] of [['index.html', '/'], ['services.html', '/servic
   assert(canonical, `Missing canonical URL in ${filename}.`);
   assert.equal(openGraphUrl, canonical, `Open Graph URL must match the canonical URL in ${filename}.`);
   assert.equal(twitterImage, image, `Twitter image metadata must match Open Graph in ${filename}.`);
-  assert.equal(new URL(image).pathname, '/assets/evayoung-social.jpg', `Unexpected social image in ${filename}.`);
+  assert.equal(new URL(image).pathname, '/assets/evayoung-social-v2.jpg', `Unexpected social image in ${filename}.`);
   assert.equal(new URL(image).origin, new URL(canonical).origin, `Social image and page origins must match in ${filename}.`);
   assert.equal(new URL(canonical).pathname, route, `Unexpected canonical route in ${filename}.`);
   assert.match(html, /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/, `Missing Evayoung favicon in ${filename}.`);

@@ -272,7 +272,7 @@ async function publishCollection() {
   const button = $('#publish-button');
   setBusy(button, true, 'PUBLISHING…');
   try {
-    const result = await request('/api/owner/publish', {
+    const result = await request('/api/owner/collection?action=publish', {
       method: 'POST',
       body: JSON.stringify({ id: currentCollection }),
     });
@@ -334,6 +334,19 @@ async function compressProof(file) {
   return blob;
 }
 
+const rawTypesByExtension = {
+  dng: 'image/x-adobe-dng', cr2: 'image/x-canon-cr2', cr3: 'image/x-canon-cr3',
+  nef: 'image/x-nikon-nef', nrw: 'image/x-nikon-nef', arw: 'image/x-sony-arw',
+  raf: 'image/x-fuji-raf', orf: 'image/x-olympus-orf', rw2: 'image/x-panasonic-rw2',
+  pef: 'image/x-pentax-pef', x3f: 'image/x-sigma-x3f',
+};
+
+function uploadContentType(file) {
+  if (file.type) return file.type;
+  const extension = file.name.toLowerCase().split('.').pop();
+  return rawTypesByExtension[extension] || '';
+}
+
 async function uploadFiles(role, files) {
   if (!files.length) return;
   const status = role === 'proof' ? $('#proof-upload-status') : $('#final-upload-status');
@@ -345,8 +358,11 @@ async function uploadFiles(role, files) {
     const file = files[index];
     status.textContent = `Preparing ${index + 1} of ${files.length}: ${file.name}`;
     try {
+      const isRaw = Boolean(rawTypesByExtension[file.name.toLowerCase().split('.').pop()]);
+      if (role === 'proof' && isRaw) throw new Error('RAW files belong in Final Originals. Add a JPEG proof for client selection.');
       const uploadData = role === 'proof' ? await compressProof(file) : file;
-      const contentType = role === 'proof' ? 'image/jpeg' : file.type;
+      const contentType = role === 'proof' ? 'image/jpeg' : uploadContentType(file);
+      if (!contentType) throw new Error('This file type is not supported.');
       const name = role === 'proof' ? file.name.replace(/\.[^.]+$/, '') + '.jpg' : file.name;
       const prepared = await request('/api/owner/photo-upload', {
         method: 'POST',
@@ -406,7 +422,7 @@ async function deletePhoto(id) {
 
 async function reopenSelections() {
   try {
-    await request('/api/owner/selection-reopen', {
+    await request('/api/owner/collection?action=reopen-selections', {
       method: 'POST',
       body: JSON.stringify({ id: currentCollection }),
     });

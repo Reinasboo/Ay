@@ -54,7 +54,9 @@ export function assertSameOrigin(req) {
   }
 
   const configuredOrigin = process.env.APP_ORIGIN?.trim();
-  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  // Use the platform-provided Host header for same-origin checks. Forwarded host
+  // headers can be supplied by an untrusted upstream and must not define trust.
+  const host = req.headers.host;
   const protocol = req.headers['x-forwarded-proto']?.split(',')[0].trim()
     || (process.env.NODE_ENV === 'production' ? 'https' : 'http');
   const expectedOrigin = configuredOrigin || (host ? `${protocol}://${host}` : '');
@@ -66,7 +68,7 @@ export function assertSameOrigin(req) {
 export function requestOrigin(req) {
   const configuredOrigin = process.env.APP_ORIGIN?.trim();
   if (configuredOrigin) return new URL(configuredOrigin).origin;
-  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  const host = req.headers.host;
   const protocol = req.headers['x-forwarded-proto']?.split(',')[0].trim()
     || (process.env.NODE_ENV === 'production' ? 'https' : 'http');
   if (!host) throw new Error('The request host is unavailable.');

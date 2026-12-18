@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="workspace.css">
   <script src="workspace.js" defer></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="cinematic.css">
 </head>
 <body class="workspace-page">
   <a class="skip-link" href="#workspace-main">Skip to workspace</a>
@@ -119,7 +120,7 @@
           <div class="panel-heading"><div><span class="eyebrow">02 / PHOTO PROOFS</span><h2 id="proofs-title">Choose what they can see.</h2><p>Proof images are resized for the gallery. Clients can select up to their cap.</p></div><span class="panel-number">02</span></div>
           <div class="upload-row">
             <label class="file-picker">ADD PROOF PHOTOS<input id="proof-upload" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple><span aria-hidden="true">+</span></label>
-            <span class="upload-help">JPEG, PNG, WebP or AVIF · Up to 50 MB each</span>
+            <span class="upload-help">JPEG, PNG, WebP or AVIF proofs · Up to 50 MB each</span>
           </div>
           <p id="proof-upload-status" class="upload-status" role="status" aria-live="polite"></p>
           <div id="proof-grid" class="owner-photo-grid"></div>
@@ -133,10 +134,10 @@
         </section>
 
         <section class="workbench-panel" aria-labelledby="finals-title">
-          <div class="panel-heading"><div><span class="eyebrow">04 / FINAL PHOTOS</span><h2 id="finals-title">Ready for delivery.</h2><p>Final photos are downloadable by the client when you publish them.</p></div><span class="panel-number">04</span></div>
+          <div class="panel-heading"><div><span class="eyebrow">04 / FINAL ORIGINALS</span><h2 id="finals-title">Ready for your edit.</h2><p>Keep edited and RAW originals private in the workspace. They are never exposed in the client proofing gallery.</p></div><span class="panel-number">04</span></div>
           <div class="upload-row">
-            <label class="file-picker">ADD FINAL PHOTOS<input id="final-upload" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple><span aria-hidden="true">+</span></label>
-            <span class="upload-help">Original files · Up to 50 MB each</span>
+            <label class="file-picker">ADD FINAL ORIGINALS<input id="final-upload" type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/x-adobe-dng,image/x-canon-cr2,image/x-canon-cr3,image/x-nikon-nef,image/x-sony-arw,image/x-fuji-raf,image/x-olympus-orf,image/x-panasonic-rw2,image/x-pentax-pef,image/x-sigma-x3f,.dng,.cr2,.cr3,.nef,.nrw,.arw,.raf,.orf,.rw2,.pef,.x3f" multiple><span aria-hidden="true">+</span></label>
+            <span class="upload-help">JPEG, PNG, WebP, AVIF or RAW · Up to 250 MB each</span>
           </div>
           <p id="final-upload-status" class="upload-status" role="status" aria-live="polite"></p>
           <div id="final-grid" class="owner-photo-grid"></div>
