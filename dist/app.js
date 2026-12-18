@@ -44,9 +44,9 @@ let reduced=motionQuery.matches||query.get('reduce')==='1';
 document.documentElement.classList.toggle('reduce-motion',reduced);
 let viewerPhotos=[],photoIndex=0,lastPhotoTrigger=null;
 const stories=[
- {title:'Weddings',subtitle:'The people and moments in between.',category:'WEDDINGS',ids:photoSeries[4].ids,image:'assets/story-photo-1.jpg',thumbnail:'assets/story-thumb-1.jpg',alt:'A couple dressed for their wedding standing together.',text:'Wedding photographs that leave room for the people, traditions, and small moments that make the day yours.'},
- {title:'Portraits',subtitle:'Personal, relaxed, and true to you.',category:'PORTRAITS',ids:photoSeries[1].ids,image:'assets/story-photo-2.jpg',thumbnail:'assets/story-thumb-2.jpg',alt:'A woman in a green outfit seated for a portrait.',text:'Portraits shaped around your style, with simple direction and time to feel comfortable.'},
- {title:'Family moments',subtitle:'Photos of the people closest to you.',category:'FAMILY',ids:photoSeries[6].ids,image:'assets/story-photo-3.jpg',thumbnail:'assets/story-thumb-3.jpg',alt:'An expecting couple together during a maternity session.',text:'Family and maternity photographs that keep the focus on the people and moments you want to remember.'}
+ {title:'Red and ochre',subtitle:'A wedding in warm tones.',category:'WEDDINGS',ids:photoSeries[4].ids,image:'assets/story-photo-1.jpg',thumbnail:'assets/story-thumb-1.jpg',alt:'A couple dressed for their wedding standing together.',text:'Wedding photographs that leave room for the people, traditions, and small moments that make the day yours.'},
+ {title:'Green and gold',subtitle:'A studio study in silk and embroidery.',category:'PORTRAITS',ids:photoSeries[1].ids,image:'assets/story-photo-2.jpg',thumbnail:'assets/story-thumb-2.jpg',alt:'A woman in a green outfit seated for a portrait.',text:'Portraits shaped around your style, with simple direction and time to feel comfortable.'},
+ {title:'Before we meet',subtitle:'A maternity sitting for two.',category:'FAMILY',ids:photoSeries[6].ids,image:'assets/story-photo-3.jpg',thumbnail:'assets/story-thumb-3.jpg',alt:'An expecting couple together during a maternity session.',text:'Family and maternity photographs that keep the focus on the people and moments you want to remember.'}
 ];
 let activeTransition=null;
 function transitionDOM(update){
@@ -270,11 +270,20 @@ rail.addEventListener('scroll',()=>{
 },{passive:true});
 updateStoryControls();
 const covers = [
-  ['Love', 'Stories', photoSeries[0].ids, '10%'],
-  ['Studio', 'Portraits', photoSeries[1].ids, '25%'],
-  ['Wedding', 'Days', photoSeries[2].ids, '23%'],
-  ['Family', 'Ties', photoSeries[3].ids, '25%']
+  ['Burgundy', 'vows', photoSeries[0].ids, '10%'],
+  ['Green', '& gold', photoSeries[1].ids, '25%'],
+  ['White', 'wedding', photoSeries[2].ids, '23%'],
+  ['Family', 'ties', photoSeries[3].ids, '25%']
 ];
+const coverButtons = covers.map(([first, second, ids], index) => {
+  const button = document.createElement('button');
+  button.setAttribute('aria-label', 'Show ' + first + ' ' + second);
+  button.setAttribute('aria-pressed', String(!index));
+  button.innerHTML = `<img src="assets/photo-${ids[0]}.jpg" alt="" fetchpriority="low">`;
+  button.onclick = () => changeCover(index - coverIndex);
+  $('.cover-strip').append(button);
+  return button;
+});
 let coverIndex = 0;
 let coverRequest = 0;
 const coverImage = $('#cover-image');
@@ -287,6 +296,7 @@ async function changeCover(step) {
   try { await image.decode(); } catch { return; }
   if (request !== coverRequest) return;
   coverIndex = next;
+  coverButtons.forEach((button,i) => button.setAttribute('aria-pressed',String(i === next)));
   coverImage.src = image.src;
   coverImage.alt = photographs.find(photo => photo.id === ids[0]).description;
   coverImage.style.objectPosition = 'center ' + position;

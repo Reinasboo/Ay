@@ -1,0 +1,93 @@
+@font-face{font-family:Bodoni;src:url(/assets/fonts/bodoni-moda-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Bodoni;src:url(/assets/fonts/bodoni-moda-latin-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url(/assets/fonts/dm-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root {
+  --serif:Bodoni,Georgia,serif;
+  --sans:DM,Arial,sans-serif;
+  --page-serif:var(--serif);
+  --client-serif:var(--serif);
+  --workspace-serif:var(--serif);
+  --workspace-sans:var(--sans);
+  --client-sans:var(--sans);
+  --paper:#f5f1e9;
+  --surface:#f5f1e9;
+  --bg:#121210;
+}
+body {font-family:var(--sans);font-synthesis:none}
+h1,h2,h3,.intro-title,.header .brand,.footer-brand,.service-name,.story-title {font-family:var(--serif);font-weight:400}
+.header .brand {letter-spacing:-.055em;font-size:36px}
+.header .brand-caption {font-size:8px;letter-spacing:.44em}
+.header nav .contact-trigger {border:0;border-bottom:1px solid;border-radius:0;padding:0 0 1px;height:32px}
+.header nav .contact-trigger:hover {background:none;color:inherit}
+.header nav a,.header nav .contact-trigger {font-size:14px}
+.intro-title {font-size:min(12vw,18vh);line-height:1.1}
+.intro-title i {font-size:.46em;letter-spacing:-.03em}
+.intro-label {visibility:hidden}
+.intro-bottom button,#play-reel {outline-offset:4px}
+.cover h1 {font-size:min(8.2vw,14vh);letter-spacing:-.055em;line-height:1.1}
+.cover-strip {display:flex;gap:10px;position:absolute;right:var(--edge);bottom:calc(var(--base) + 96px)}
+.cover-strip button {width:clamp(42px,4.1vw,72px);aspect-ratio:3/4;overflow:hidden}
+.cover-strip img {width:100%;height:100%;object-fit:cover;object-position:50% 24%;transition:transform .4s}
+.cover-strip button[aria-pressed=true] {outline:1px solid;outline-offset:3px}
+.cover-strip button:hover img {transform:scale(1.08)}
+@media(min-width:901px){
+  .cover {justify-items:start}
+  .cover-copy {padding:0 0 calc(var(--base) + 88px) var(--edge);text-align:left}
+  .cover h1 {margin:0 0 12px}
+  .cover-controls {border-top:1px solid #ffffff60;right:var(--edge);padding-top:20px}
+  .cover-track {width:11vw}
+  .cover-frame::after {background:linear-gradient(#100d0b88,transparent 24%,transparent 48%,#0d0a08cc)}
+}
+@media(max-width:900px){
+  .cover-strip {display:none}
+  .cover h1 {font-size:min(11vw,12vh)}
+  .header .brand {font-size:30px}
+  .header .brand-caption {font-size:7px}
+}
+.eyebrow,.section-label,.page-section-label,.collection-line,.about-kicker,.story-topline {font-size:11px;letter-spacing:.14em}
+.featured-heading h2,.work-heading h2,.portfolio-tools h2,.commission h2,.footer-contact {line-height:1.1;letter-spacing:-.055em}
+.story-title {font-size:clamp(38px,5.6vw,98px);line-height:1.14}
+.story-subtitle {font-size:15px}
+.featured-heading p {line-height:1.24}
+.work,.page-section,.commission {background:var(--surface)}
+.work .filters button,.category-filter button,.work .view-switch button {font-size:14px}
+.gallery:not(.is-index) .photo-meta,.category-meta {padding-top:18px}
+.work .photo-category,.category-meta span {font:500 11px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.all-services {border-bottom:1px solid;padding-bottom:5px;font:500 15px var(--sans)}
+.page-header:has(.page-portrait) h1 {font-size:7vw;line-height:1.05}
+.page-header:has(.page-portrait) p,.service-description,.commission details p,.approach-item p,.about-body {font:400 16px/1.65 var(--sans)}
+.service-name {line-height:1.14}
+.service-family-title {font-style:italic}
+.service-family-title span {font:500 11px var(--sans)}
+.about-cinema .about-shade,.about-introduction,.about-footnote,.about-baseline {display:none}
+.about-cinema .about-backdrop {object-position:center 25%;filter:none}
+.about-cinema h2 {font-size:clamp(44px,5.6vw,98px);line-height:1.1;letter-spacing:-.045em}
+.about-lead {font:italic 400 clamp(22px,2vw,34px)/1.25 var(--serif)}
+.about-body {max-width:44ch;color:#e4dfd6}
+.about-cinema .about-backdrops {position:relative;inset:auto;overflow:hidden;z-index:0}
+.about-cinema {min-height:0;gap:3vw;padding:5vw}
+.about-cinema .about-story {padding:0}
+@media(min-width:901px){
+  .about-cinema {display:grid;grid-template-columns:1fr 43%;gap:4vw 6vw}
+  .about-cinema .about-backdrops {grid-column:2;grid-row:2;aspect-ratio:4/5}
+  .about-cinema .section-label,.about-cinema .about-bottom {grid-column:1/-1}
+  .about-cinema .about-story {grid-column:1;grid-row:2}
+  .work .gallery:not(.is-index),.page-section .category-grid {grid-template-columns:repeat(12,1fr);gap:6vw 2vw}
+  :is(.work .gallery:not(.is-index),.page-section .category-grid) :is(.photo-card,.category-card):nth-child(4n+1) {grid-column:1/span 6}
+  :is(.work .gallery:not(.is-index),.page-section .category-grid) :is(.photo-card,.category-card):nth-child(4n+2) {grid-column:8/span 5;margin-top:8vw}
+  :is(.work .gallery:not(.is-index),.page-section .category-grid) :is(.photo-card,.category-card):nth-child(4n+3) {grid-column:1/span 5;margin-top:8vw}
+  :is(.work .gallery:not(.is-index),.page-section .category-grid) :is(.photo-card,.category-card):nth-child(4n+4) {grid-column:7/span 6}
+}
+@media(max-width:900px){
+  .about-cinema {gap:30px;padding:48px 5vw}
+  .about-cinema .about-backdrops {order:1;aspect-ratio:1.15}
+  .about-cinema .about-story {order:2}
+  .about-cinema .about-bottom {order:3}
+  .page-header:has(.page-portrait) h1 {font-size:11vw}
+  .about-body,.commission details p,.service-description {font-size:15px}
+  .section-label,.page-section-label,.collection-line {font-size:9px;letter-spacing:.06em}
+  .access-view h1,.login-view h1 {font-size:13vw;line-height:1.08}
+}
+.access-view h1,.login-view h1,.gallery-heading h1 {line-height:1.08}
+.login-intro,.access-intro,.access-help,.login-note {font:400 15px/1.6 var(--sans)}
+@media(prefers-reduced-motion:reduce){.cover-strip img {transition:none}}

@@ -19,7 +19,7 @@ dialog.setAttribute('aria-labelledby','page-contact-title');
 dialog.innerHTML = `
 <button class="close-dialog" aria-label="Close contact">Close ×</button>
 <span class="eyebrow">BOOKINGS &amp; ENQUIRIES</span>
-<h2 id="page-contact-title">Let's talk about<br><i>your photos.</i></h2>
+<h2 id="page-contact-title">Tell us <i>your plans.</i></h2>
 <p class="page-inquiry-context" hidden></p>
 <form class="booking-form" action="https://api.web3forms.com/submit" method="POST">
 <input type="hidden" name="subject" value="New booking or enquiry — Evayoung Photography">
