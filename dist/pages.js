@@ -1,16 +1,17 @@
 const menu=document.querySelector('.mobile-menu');
 if(menu){
- const panel=document.createElement('div');
+ const panel=document.createElement('dialog');
  panel.className='page-mobile-panel';
  panel.id='page-mobile-panel';
- panel.innerHTML='<div class="menu-heading"><span class="footer-brand">Evayoung Photography</span><button class="close-dialog" aria-label="Close menu">Close ×</button></div><nav aria-label="Mobile navigation"><a href="index.html#work">Photos</a><a href="services.html">Services</a><a href="portfolio.html">Categories</a><button class="contact-trigger" type="button">Contact</button></nav>';
+ panel.innerHTML='<div class="menu-heading"><span class="footer-brand">Evayoung Photography</span><button class="close-dialog" aria-label="Close menu">Close ×</button></div><nav aria-label="Mobile navigation"><a href="index.html#work">Gallery</a><a href="index.html#about">About</a><a href="services.html">Services</a><a href="portfolio.html">Collections</a><button class="contact-trigger" type="button">Contact</button></nav>';
  document.body.append(panel);
- const close=()=>{panel.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')};
+ const close=()=>panel.close();
+ panel.addEventListener('close',()=>{panel.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu')});
  menu.setAttribute('aria-expanded','false');
- menu.addEventListener('click',()=>{panel.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close menu')});
+ menu.addEventListener('click',()=>{panel.showModal();panel.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close menu')});
  panel.querySelector('.close-dialog').addEventListener('click',close);
- panel.querySelectorAll('a').forEach(link=>link.addEventListener('click',close));
- document.addEventListener('keydown',event=>{if(event.key==='Escape')close()});
+ panel.querySelectorAll('a,.contact-trigger').forEach(link=>link.addEventListener('click',close));
+
 }
 const dialog=document.createElement('dialog');
 dialog.className='page-contact';

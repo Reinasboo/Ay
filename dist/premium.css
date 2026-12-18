@@ -13,18 +13,14 @@
 
 body { background: var(--bg); color: var(--paper); }
 
-/* Photography should stay photographic. Decorative overlays remain, color-muting filters do not. */
-.float-photo img,
-.p1 img, .p2 img, .p4 img,
+/* Preserve the original colors across all public photo views. */
 .photo-card img,
 .about-backdrop,
 .story-open > img,
 .story-thumb img,
 .viewer-frames img,
 .category-image img,
-.intro-photo,
-.photo-select img,
-.owner-photo img { filter: none !important; }
+.intro-photo { filter: none !important; }
 
 .header {
   height: 88px;
@@ -39,28 +35,6 @@ body { background: var(--bg); color: var(--paper); }
 .header nav { gap: 6px; }
 .header nav a, .header nav .contact-trigger { width: 40px; height: 40px; }
 .header nav a:hover, .header nav .contact-trigger:hover { color: var(--accent); background: rgba(255,255,255,.06); }
-
-.hero {
-  min-height: 800px;
-  padding: 112px 4.5% 0;
-  background:
-    radial-gradient(circle at 82% 26%, rgba(208,166,107,.08), transparent 24rem),
-    var(--bg);
-}
-.hero-top, .section-label { letter-spacing: 2.3px; }
-.hero h1 { font-size: clamp(104px, 14vw, 226px); letter-spacing: -.075em; }
-.title-first { padding-left: 20%; }
-.title-second { padding-left: 0; }
-.title-second i { color: var(--accent-soft); }
-.float-photo { box-shadow: 0 22px 48px rgba(0,0,0,.26); }
-.float-photo img { border: 1px solid rgba(255,255,255,.24); }
-.p4 img { object-position: center 38%; }
-.composition-note { right: 0; left: auto; color: var(--accent-soft); }
-.hero-bottom { padding-bottom: 25px; }
-.hero-bottom p { font-size: 26px; }
-.explore span { border-color: var(--accent); color: var(--accent); }
-.hero-rule { border-color: rgba(255,255,255,.18); }
-.hero-contact { color: var(--accent-soft); }
 
 .featured { padding-top: 125px; background: #171815; }
 .featured-heading { padding-inline: 4.5%; }
@@ -94,7 +68,6 @@ body { background: var(--bg); color: var(--paper); }
 .view-photo span { background: var(--ink); color: var(--surface); border: 1px solid var(--accent); }
 
 .about-cinema { min-height: 900px; }
-.about-backdrop { opacity: .7; }
 .about-shade { background: linear-gradient(90deg, rgba(16,17,15,.96), rgba(16,17,15,.72) 32%, rgba(16,17,15,.18) 78%), linear-gradient(0deg, rgba(16,17,15,.95), transparent 32%, rgba(16,17,15,.56)); }
 .about-cinema h2 i { color: var(--accent); }
 .about-kicker, .about-tabs button[aria-selected=true] { color: var(--accent); }
@@ -110,8 +83,6 @@ footer { background: #151713; }
 @media (max-width: 700px) {
   .header { height: 76px; }
   .brand { font-size: 30px; }
-  .hero { padding-top: 96px; }
-  .hero h1 { font-size: 18.2vw; }
   .featured { padding-top: 78px; }
   .story-slide { flex-basis: 88vw; }
   .work { padding-top: 74px; }
